@@ -2,19 +2,26 @@ Unicode true
 !include "MUI2.nsh"
 !define APPNAME "Bejota Studios Launcher"
 !define EXENAME "Bejota Studios.exe"
-!define VERSION "1.2.0"
+!ifndef VERSION
+  !define VERSION "1.2.0"
+!endif
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\BejotaStudiosLauncher"
-!define SRC "/home/claude/bld/bejota-studios-launcher/dist/win-unpacked"
+!ifndef SRC
+  !define SRC "../../dist/win-unpacked"
+!endif
 
 Name "${APPNAME}"
 Caption "Instalación de ${APPNAME}"
-OutFile "/home/claude/bld/out5/Bejota Studios Launcher.exe"
+!ifndef OUTFILE
+  !define OUTFILE "../../dist/Bejota-Studios-Launcher.exe"
+!endif
+OutFile "${OUTFILE}"
 InstallDir "$LOCALAPPDATA\Programs\${APPNAME}"
 InstallDirRegKey HKCU "${UNINSTKEY}" "InstallLocation"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 BrandingText "Bejota Studios · Engrasamelaland"
-VIProductVersion "1.2.0.0"
+VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
 VIAddVersionKey "FileDescription" "Instalador de ${APPNAME}"
 VIAddVersionKey "CompanyName" "Bejota Studios"
