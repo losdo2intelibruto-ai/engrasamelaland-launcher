@@ -30,8 +30,9 @@ const serverIds = new Set(serverSlugs.map(idDe).filter(Boolean));
 const errores = [], avisos = [];
 for (const slug of [...packSlugs, ...serverSlugs]) if (!idDe(slug)) avisos.push(`«${slug}» no existe en Modrinth (revisa el nombre).`);
 
+const soloCliente = new Set(server.soloCliente || []);
 for (const slug of packSlugs) {
-  const p = info.get(slug); if (!p) continue;
+  const p = info.get(slug); if (!p || soloCliente.has(slug)) continue;
   if (p.server_side === 'required' && !serverIds.has(p.id))
     errores.push(`«${p.title}» (${slug}) está en el modpack y es obligatorio en el server, pero no está en el server.`);
 }
