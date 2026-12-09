@@ -9,11 +9,11 @@
   --line: rgba(255, 255, 255, 0.08);
   --text: #eef1f6;
   --muted: #9aa3b2;
-  --grass: #CE1126;
-  --grass-dark: #8f0b1a;
-  --grass-light: #ff5566;
+  --grass: #ffffff;
+  --grass-dark: #b9c0cc;
+  --grass-light: #ffffff;
   --gold: #ffffff;
-  --danger: #ff6b6b;
+  --danger: #ffffff;
   --radius: 14px;
 }
 
@@ -91,7 +91,7 @@ a { color: var(--grass-light); }
   background:
     linear-gradient(90deg, transparent 0 6px, #fff 6px 10px, transparent 10px),
     linear-gradient(180deg, transparent 0 6px, #fff 6px 10px, transparent 10px),
-    conic-gradient(#CE1126 0 25%, #002D62 0 50%, #CE1126 0 75%, #002D62 0);
+    conic-gradient(#ffffff 0 25%, #002D62 0 50%, #ffffff 0 75%, #002D62 0);
   box-shadow: inset -2px -2px 0 rgba(0,0,0,.2);
 }
 .win-btns { position: absolute; right: 0; top: 0; height: 40px; display: flex; gap: 4px; -webkit-app-region: no-drag; }
@@ -122,7 +122,7 @@ input[type=text], input[type=password] {
   height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
   background: rgba(0,0,0,.35); color: var(--text); font: inherit; outline: none; user-select: text;
 }
-input:focus { border-color: var(--grass); box-shadow: 0 0 0 3px rgba(95,191,63,.2); }
+input:focus { border-color: var(--grass); box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
 .error { color: var(--danger); font-size: 13px; margin: 0; }
 
 .btn-primary {
@@ -248,10 +248,10 @@ input[type=range] { width: 100%; accent-color: var(--grass); }
 /* cancelar la descarga */
 .btn-cancel {
   margin-top: 10px; padding: 7px 16px; border-radius: 9px; cursor: pointer;
-  border: 1px solid rgba(255,107,107,.55); background: rgba(206,17,38,.16); color: #ffb3b3;
+  border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.08); color: #fff;
   font: 700 13px 'Inter';
 }
-.btn-cancel:hover { background: rgba(206,17,38,.32); color: #fff; }
+.btn-cancel:hover { background: rgba(255,255,255,.18); color: #fff; }
 .btn-cancel:disabled { opacity: .55; cursor: wait; }
 
 /* skins */
@@ -267,7 +267,7 @@ input[type=range] { width: 100%; accent-color: var(--grass); }
 .skin-steps ol { margin: 6px 0 8px 18px; padding: 0; }
 .skin-steps.done { background: rgba(30,120,60,.35); }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 50; max-width: 560px;
-  background: #002D62; color: #fff; border: 2px solid #CE1126; border-radius: 12px; padding: 12px 16px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  background: #002D62; color: #fff; border: 2px solid #ffffff; border-radius: 12px; padding: 12px 16px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 .sky-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
 .sky::after { z-index: 1; }
 
@@ -276,14 +276,14 @@ input[type=range] { width: 100%; accent-color: var(--grass); }
 .account-list { display: grid; gap: 4px; max-height: 190px; overflow-y: auto; }
 .account-row { display: flex; align-items: center; gap: 4px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
 .account-row:hover { background: rgba(255,255,255,.1); }
-.account-row.current { border-color: var(--grass); background: rgba(206,17,38,.18); }
+.account-row.current { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.12); }
 .account-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; background: transparent; color: var(--text); font: 600 14px 'Inter'; cursor: pointer; text-align: left; }
 .account-pick span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .account-head { width: 24px; height: 24px; border-radius: 4px; image-rendering: pixelated; flex: none; }
 .account-check { margin-left: auto; color: var(--grass-light); font-size: 12px; }
 .account-del { flex: none; width: 28px; height: 28px; margin-right: 4px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
-.account-del:hover { background: rgba(255,107,107,.18); color: var(--danger); }
-.account-del.armed { width: auto; padding: 0 8px; background: rgba(255,107,107,.22); color: var(--danger); font-weight: 700; }
+.account-del:hover { background: rgba(255,255,255,.14); color: #fff; }
+.account-del.armed { width: auto; padding: 0 8px; background: rgba(255,255,255,.2); color: #fff; font-weight: 700; }
 
 /* ---------- botón de actualización (flechas, sin fondo, solo blanco) ---------- */
 .update-cloud { position: fixed; top: 46px; right: 18px; z-index: 50; padding: 3px; display: grid; place-items: center; border: 0; background: transparent; color: #fff; cursor: pointer; filter: drop-shadow(0 1px 4px rgba(0,0,0,.6)); animation: flechas-pulso 2.2s ease-in-out infinite; }
@@ -297,3 +297,15 @@ input[type=range] { width: 100%; accent-color: var(--grass); }
 @keyframes flechas-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 @keyframes flechas-gira { to { transform: rotate(360deg); } }
 .app-version { position: fixed; right: 14px; bottom: 10px; z-index: 5; color: rgba(255,255,255,.55); font: 700 12px 'Inter'; text-shadow: 0 1px 3px rgba(0,0,0,.7); pointer-events: none; }
+
+/* ---------- novedades ---------- */
+.news { position: fixed; right: 16px; bottom: 34px; z-index: 6; width: 240px; padding: 12px 14px; border-radius: 14px; background: rgba(16,20,28,.72); border: 1px solid var(--line); backdrop-filter: blur(14px); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.news-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.news-tag { font: 800 10px 'Inter'; letter-spacing: 2px; color: rgba(255,255,255,.7); }
+.news-nav { display: flex; align-items: center; gap: 4px; }
+.news-nav button { width: 22px; height: 22px; border: 0; border-radius: 6px; background: rgba(255,255,255,.08); color: #fff; font: 700 15px/1 'Inter'; cursor: pointer; }
+.news-nav button:hover { background: rgba(255,255,255,.18); }
+.news-nav button:disabled { opacity: .3; cursor: default; }
+.news-count { font: 700 11px 'Inter'; color: rgba(255,255,255,.6); min-width: 26px; text-align: center; }
+.news-title { font: 800 14px 'Inter'; color: #fff; margin-bottom: 4px; }
+.news-body { font: 500 12.5px/1.45 'Inter'; color: rgba(255,255,255,.8); }

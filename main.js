@@ -103,6 +103,27 @@ async function syncModpackSource(signal) {
   return modpackSourceDir();
 }
 
+function readText(file) {
+  try { return fs.readFileSync(file, 'utf8').trim(); } catch { return ''; }
+}
+
+// Huella de la receta del modpack (config.json + overrides/): cambia con cualquier mod, config o menú.
+function recipeSignature(dir) {
+  try {
+    const crypto = require('crypto');
+    const h = crypto.createHash('sha1').update(app.getVersion());
+    const walk = d => {
+      for (const name of fs.readdirSync(d).sort()) {
+        const full = path.join(d, name);
+        if (fs.statSync(full).isDirectory()) walk(full);
+        else h.update(path.relative(dir, full).replace(/\\/g, '/')).update(fs.readFileSync(full));
+      }
+    };
+    walk(dir);
+    return h.digest('hex');
+  } catch { return ''; }
+}
+
 function readInfo(dir) {
   try { return JSON.parse(fs.readFileSync(path.join(dir, 'launcher-info.json'), 'utf8')); } catch { return null; }
 }
@@ -136,13 +157,18 @@ async function getMrpack(signal) {
   if (!RELEASES && fs.existsSync(BUNDLED_MRPACK)) return BUNDLED_MRPACK;
 
   const out = LOCAL_MRPACK();
+  const stamp = out + '.origen';
   try {
     send('progress', { text: 'Buscando actualizaciones del pack…' });
     const dir = await syncModpackSource(signal);
+    // Si la receta no cambió desde la última vez, se reusa la lista ya armada (no consulta Modrinth).
+    const firma = recipeSignature(dir);
+    if (fs.existsSync(out) && firma && readText(stamp) === firma) return out;
     send('progress', { text: 'Preparando la lista del modpack…' });
     const tmp = out + '.tmp';
     await buildMrpack({ modpackDir: dir, info: readInfo(dir) || bundledInfo, outFile: tmp, onStatus: s => send('progress', s), signal });
     await fsp.rename(tmp, out);
+    if (firma) await fsp.writeFile(stamp, firma);
     return out;
   } catch (e) {
     if (isCancelled(e, signal)) throw cancelledError();

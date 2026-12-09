@@ -247,7 +247,14 @@ class Installer {
 
     // overrides/ y client-overrides/ se copian a la carpeta del juego.
     // Las opciones del jugador no se pisan si ya existen.
+    // Las configs del pack (Sodium, menús…) solo se copian cuando cambia la versión del modpack;
+    // entre versiones solo se reponen las que falten, para no pisar lo que el jugador ajustó.
     const keep = new Set(['options.txt', 'servers.dat']);
+    const stampFile = path.join(this.root, 'configs-aplicadas.txt');
+    const packVersion = String(index.versionId || '');
+    let lastApplied = '';
+    try { lastApplied = (await fsp.readFile(stampFile, 'utf8')).trim(); } catch { /* primera vez */ }
+    const newPackVersion = !packVersion || packVersion !== lastApplied;
     for (const prefix of ['overrides/', 'client-overrides/']) {
       for (const e of zip.getEntries()) {
         if (e.isDirectory || !e.entryName.startsWith(prefix)) continue;
@@ -259,10 +266,12 @@ class Installer {
           continue;
         }
         if (rel.startsWith('mods/')) wanted.add(rel);
+        if (!newPackVersion && !rel.startsWith('mods/') && await fileOk(dest)) continue;
         await fsp.mkdir(path.dirname(dest), { recursive: true });
         await fsp.writeFile(dest, e.getData());
       }
     }
+    if (packVersion) await fsp.writeFile(stampFile, packVersion);
 
     // Borra lo que el launcher puso antes y ya no está en el pack (mods viejos).
     const listFile = path.join(this.root, 'managed-files.json');

@@ -17,7 +17,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  chequeo:
+    name: Chequeo server ↔ modpack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ¿Faltan mods en el server o en el modpack?
+        run: node scripts/chequear-server.mjs
+
   modpack:
+    needs: chequeo
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

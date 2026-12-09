@@ -28,7 +28,7 @@ function drawHead(name, canvas, useSkin = true) {
   const skins = ['#c68642', '#8d5524', '#e0ac69', '#f1c27d', '#a0522d'];
   ctx.fillStyle = skins[h % skins.length];
   ctx.fillRect(0, 0, 48, 48);
-  ctx.fillStyle = h & 8 ? '#002D62' : '#CE1126';
+  ctx.fillStyle = h & 8 ? '#002D62' : '#ffffff';
   ctx.fillRect(0, 0, 48, 12);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(18, 0, 12, 12);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(6, 24, 12, 6); ctx.fillRect(30, 24, 12, 6);
@@ -97,7 +97,25 @@ function renderHome() {
   $('ram-label').textContent = settings.ramGb || 4;
   $('in-close').checked = !!settings.closeOnLaunch;
   if (state.running) setPlaying('running');
+  renderNews(pack.news || []);
 }
+
+// ---------- novedades ----------
+let newsIdx = 0;
+let newsList = [];
+function renderNews(list) {
+  newsList = list.filter(n => n && (n.title || n.body));
+  $('news').classList.toggle('hidden', !newsList.length);
+  if (!newsList.length) return;
+  if (newsIdx >= newsList.length) newsIdx = 0;
+  const n = newsList[newsIdx];
+  $('news-title').textContent = n.title || '';
+  $('news-body').textContent = n.body || '';
+  $('news-count').textContent = `${newsIdx + 1}/${newsList.length}`;
+  $('news-prev').disabled = $('news-next').disabled = newsList.length < 2;
+}
+$('news-prev').addEventListener('click', () => { newsIdx = (newsIdx - 1 + newsList.length) % newsList.length; renderNews(newsList); });
+$('news-next').addEventListener('click', () => { newsIdx = (newsIdx + 1) % newsList.length; renderNews(newsList); });
 
 async function refresh() {
   state = await L.getState();
