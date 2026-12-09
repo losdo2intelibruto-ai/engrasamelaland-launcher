@@ -1,11 +1,17 @@
 {
   "name": "Engrasamelaland",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "summary": "Modpack ligero del evento Engrasamelaland 🇩🇴",
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "mods": [
     "fabric-api",
+    "lockandblock",
+    "handcrafted",
+    "comforts",
+    "farmers-delight-refabricated",
+    "chat-heads",
+    "ambientsounds",
     "sodium",
     "lithium",
     "ferrite-core",

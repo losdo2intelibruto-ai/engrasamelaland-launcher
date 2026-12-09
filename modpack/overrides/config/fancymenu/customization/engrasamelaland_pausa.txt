@@ -608,6 +608,71 @@ element {
   rounding_radius_bottom_left = 0.0
 }
 
+element {
+  element_type = image
+  instance_identifier = engrasamelaland_pausa_estudio
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1366
+  auto_sizing_base_screen_height = 768
+  auto_sizing_base_gui_scale = 1
+  auto_sizing_base_gui_width = 1366
+  auto_sizing_base_gui_height = 768
+  sticky_anchor = false
+  anchor_point = top-centered
+  x = -109
+  y = 40
+  width = 213
+  height = 19
+  stay_on_screen = false
+  element_loading_requirement_container_identifier = aae8f60d-10b5-4034-8a8e-855505fe0905-1796840100000
+  [loading_requirement_container_meta:aae8f60d-10b5-4034-8a8e-855505fe0905-1796840100000] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = -2147483648
+  advanced_posy = -2147483648
+  advanced_width = -2147483648
+  advanced_height = -2147483648
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  source = [source:local]/config/fancymenu/assets/engrasamelaland/estudio.png
+  repeat_texture = false
+  nine_slice_texture = false
+  nine_slice_texture_border_x = 5
+  nine_slice_texture_border_y = 5
+  restart_animated_on_menu_load = false
+  image_tint = #FFFFFF
+  rounding_radius_top_left = 0.0
+  rounding_radius_top_right = 0.0
+  rounding_radius_bottom_right = 0.0
+  rounding_radius_bottom_left = 0.0
+}
+
 vanilla_button {
   button_element_executable_block_identifier = 3315e123-cb98-402f-bdb0-e6055dd6fdad-1765195200000
   [executable_block:3315e123-cb98-402f-bdb0-e6055dd6fdad-1765195200000][type:generic] = [executables:]
@@ -615,8 +680,8 @@ vanilla_button {
   transparent_background = true
   restartbackgroundanimations = true
   nine_slice_custom_background = false
-  hoverlabel = §4§l» Desconectar
-  label = §c§lDesconectar
+  hoverlabel = {"text": "» DESCONECTAR", "font": "engrasamelaland:botones", "color": "dark_red"}
+  label = {"text": "DESCONECTAR", "font": "engrasamelaland:botones", "color": "red"}
   navigatable = true
   widget_active_state_requirement_container_identifier = 4c532fa0-a71d-4405-87ed-c7b49624575f-1765195200000
   [loading_requirement_container_meta:4c532fa0-a71d-4405-87ed-c7b49624575f-1765195200000] = [groups:][instances:]
@@ -705,8 +770,8 @@ vanilla_button {
   transparent_background = true
   restartbackgroundanimations = true
   nine_slice_custom_background = false
-  hoverlabel = §3§l» Opciones
-  label = §b§lOpciones
+  hoverlabel = {"text": "» OPCIONES", "font": "engrasamelaland:botones", "color": "dark_aqua"}
+  label = {"text": "OPCIONES", "font": "engrasamelaland:botones", "color": "aqua"}
   navigatable = true
   widget_active_state_requirement_container_identifier = 533854af-d47c-4c9c-bcb1-0bdb940e811b-1765195200000
   [loading_requirement_container_meta:533854af-d47c-4c9c-bcb1-0bdb940e811b-1765195200000] = [groups:][instances:]
@@ -1411,8 +1476,8 @@ vanilla_button {
   transparent_background = true
   restartbackgroundanimations = true
   nine_slice_custom_background = false
-  hoverlabel = §6§l» Volver al juego
-  label = §e§lVolver al juego
+  hoverlabel = {"text": "» VOLVER AL JUEGO", "font": "engrasamelaland:botones", "color": "gold"}
+  label = {"text": "VOLVER AL JUEGO", "font": "engrasamelaland:botones", "color": "yellow"}
   navigatable = true
   widget_active_state_requirement_container_identifier = d78894d1-ab7d-468c-a227-1e70f5076b7a-1765195200000
   [loading_requirement_container_meta:d78894d1-ab7d-468c-a227-1e70f5076b7a-1765195200000] = [groups:][instances:]

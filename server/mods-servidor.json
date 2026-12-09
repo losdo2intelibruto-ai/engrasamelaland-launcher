@@ -2,6 +2,12 @@
   "_comentario": "Mods instalados en el server de Aternos (slugs de Modrinth). Cuando se instale o quite un mod en Aternos, hay que reflejarlo aquí. El chequeo de GitHub Actions compara esta lista con modpack/config.json.",
   "mods": [
     "fabric-api",
+    "lockandblock",
+    "owo-lib",
+    "lavender",
+    "handcrafted",
+    "comforts",
+    "farmers-delight-refabricated",
     "travelersbackpack",
     "waystones",
     "lootr",
