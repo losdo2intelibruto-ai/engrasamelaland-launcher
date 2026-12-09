@@ -285,15 +285,15 @@ input[type=range] { width: 100%; accent-color: var(--grass); }
 .account-del:hover { background: rgba(255,107,107,.18); color: var(--danger); }
 .account-del.armed { width: auto; padding: 0 8px; background: rgba(255,107,107,.22); color: var(--danger); font-weight: 700; }
 
-/* ---------- botón de actualización (flechas, sin fondo) ---------- */
-.update-cloud { position: fixed; top: 48px; right: 22px; z-index: 50; padding: 4px; display: grid; place-items: center; border: 0; background: transparent; color: #fff; cursor: pointer; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); animation: flechas-pulso 2.2s ease-in-out infinite; }
-.update-cloud:hover { color: var(--grass-light); }
+/* ---------- botón de actualización (flechas, sin fondo, solo blanco) ---------- */
+.update-cloud { position: fixed; top: 46px; right: 18px; z-index: 50; padding: 3px; display: grid; place-items: center; border: 0; background: transparent; color: #fff; cursor: pointer; filter: drop-shadow(0 1px 4px rgba(0,0,0,.6)); animation: flechas-pulso 2.2s ease-in-out infinite; }
+.update-cloud:hover { color: #fff; opacity: .8; }
 .update-cloud.busy, .update-cloud.failed { animation: none; }
-.update-cloud.busy, .update-cloud.busy:hover { color: #fff; }
+.update-cloud.busy, .update-cloud.busy:hover { color: #fff; opacity: 1; }
 .update-cloud.busy svg { animation: flechas-gira 1.1s linear infinite; }
-.update-pct { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 999px; background: var(--grass); color: #fff; font: 800 11px 'Inter'; white-space: nowrap; }
-.update-cloud.failed { color: var(--danger); }
-.update-cloud.failed .update-pct { background: var(--danger); }
+.update-pct { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; padding: 0 5px; border-radius: 999px; background: #fff; color: #10141c; font: 800 10px 'Inter'; white-space: nowrap; }
+.update-cloud.failed { color: #fff; }
+.update-cloud.failed .update-pct { background: #fff; color: #10141c; }
 @keyframes flechas-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 @keyframes flechas-gira { to { transform: rotate(360deg); } }
 .app-version { position: fixed; right: 14px; bottom: 10px; z-index: 5; color: rgba(255,255,255,.55); font: 700 12px 'Inter'; text-shadow: 0 1px 3px rgba(0,0,0,.7); pointer-events: none; }
