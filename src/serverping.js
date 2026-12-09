@@ -43,6 +43,7 @@ async function resolve(host, port) {
     const [srv] = await dns.resolveSrv(`_minecraft._tcp.${host}`);
     if (srv) return { host: srv.name, port: srv.port };
   } catch { /* sin SRV: puerto normal */ }
+  await dns.lookup(host); // si ni esto resuelve, no hay internet: «no se pudo ver»
   return { host, port: 25565 };
 }
 
@@ -54,7 +55,7 @@ function textOf(description) {
   return t;
 }
 
-// Devuelve { state: 'online' | 'offline' | 'unknown', online, max }.
+// Devuelve { state: 'online' | 'starting' | 'offline' | 'unknown', online, max }.
 async function pingServer(address, { timeoutMs = 6000 } = {}) {
   const [h, p] = String(address).split(':');
   let target;
@@ -65,7 +66,10 @@ async function pingServer(address, { timeoutMs = 6000 } = {}) {
     let buf = Buffer.alloc(0);
     const finish = r => { if (done) return; done = true; sock.destroy(); resolveP(r); };
     const sock = net.connect(target.port, target.host);
-    sock.setTimeout(timeoutMs, () => finish({ state: 'unknown' }));
+    // Con Aternos apagado la conexión se queda callada o contesta cosas raras: eso es «apagado».
+    // «No se pudo ver» queda solo para cuando no hay internet (falla el DNS, arriba).
+    sock.setTimeout(timeoutMs, () => finish({ state: 'offline' }));
+    sock.on('end', () => finish({ state: 'offline' }));
     sock.on('error', () => finish({ state: 'offline' }));
     sock.on('connect', () => {
       const port = Buffer.alloc(2); port.writeUInt16BE(target.port);
@@ -85,11 +89,13 @@ async function pingServer(address, { timeoutMs = 6000 } = {}) {
         const motd = textOf(json.description).toLowerCase();
         const version = String((json.version && json.version.name) || '').toLowerCase();
         // Aternos contesta aunque el server esté apagado, con «offline» en el MOTD o la versión.
+        // Mientras Aternos lo prende (cola, preparando, iniciando) también contesta con un texto.
+        if (/starting|loading|preparing|queue|waiting|iniciando|cargando|preparando|en cola|esperando/.test(motd + ' ' + version)) return finish({ state: 'starting' });
         const apagado = /offline|apagado|desconectado/.test(motd + ' ' + version) || (json.version && json.version.protocol === -1);
         if (apagado) return finish({ state: 'offline' });
         finish({ state: 'online', online: (json.players && json.players.online) || 0, max: (json.players && json.players.max) || 0 });
       } catch {
-        finish({ state: 'unknown' });
+        finish({ state: 'offline' });
       }
     });
   });

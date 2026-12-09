@@ -1,7 +1,4 @@
-Bejota Studios Launcher v1.4.0
-- Diseño nuevo: barra lateral, fondo de pantalla completa y botón Jugar de vidrio.
-- Debajo de Jugar se ve si el server está abierto y cuántos jugadores hay.
-- Menú de cuenta abajo a la izquierda: tus nombres, tu skin, ajustes y carpeta del juego.
-- La RAM se ajusta sola según tu PC (puedes cambiarla en Ajustes).
-- Botón "Abrir registros" en Ajustes y ayuda (?) para cuando algo falla.
-- Acceso directo al Discord del evento.
+Bejota Studios Launcher v1.4.1
+- El estado del server se actualiza solo cada 10 segundos (y al volver a la ventana).
+- Avisa cuando el server se está prendiendo y cambia a "abierto" en cuanto entra.
+- Arreglado: con el server apagado ya no sale "No se pudo ver el estado del server".

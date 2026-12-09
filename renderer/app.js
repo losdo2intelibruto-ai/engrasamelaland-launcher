@@ -385,18 +385,27 @@ $('btn-update').addEventListener('click', async () => {
 L.on('update-progress', ({ percent }) => { $('update-pct').textContent = percent + '%'; });
 
 // ---------- estado del server ----------
+// Se revisa cada 10 s (cada 4 s mientras se está prendiendo) y al volver a la ventana.
+let serverTimer = null;
+let serverBusy = false;
 async function refreshServerStatus() {
+  if (serverBusy) return;
+  serverBusy = true;
   const box = $('server-status');
   let r;
   try { r = await L.serverStatus(); } catch { r = { state: 'unknown' }; }
+  serverBusy = false;
   box.dataset.state = r.state;
   $('server-status-text').textContent =
     r.state === 'online' ? `Server abierto: ${r.online} de ${r.max} jugadores`
+    : r.state === 'starting' ? 'El server se está prendiendo…'
     : r.state === 'offline' ? 'El server está apagado'
     : 'No se pudo ver el estado del server';
+  clearTimeout(serverTimer);
+  serverTimer = setTimeout(refreshServerStatus, r.state === 'starting' ? 4000 : 10000);
 }
 refreshServerStatus();
-setInterval(refreshServerStatus, 60000);
+window.addEventListener('focus', refreshServerStatus);
 
 // ---------- registros y ayuda ----------
 $('btn-logs').addEventListener('click', () => L.openLog());
