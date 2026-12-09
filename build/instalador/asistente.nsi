@@ -61,7 +61,7 @@ Section "Bejota Studios Launcher (obligatorio)" SecApp
   Sleep 500
   SetOutPath "$INSTDIR"
   RMDir /r "$INSTDIR\resources"
-  File /r "${SRC}/*"
+  File /r "${SRC}\*.*"
   WriteUninstaller "$INSTDIR\Desinstalar ${APPNAME}.exe"
   CreateShortCut "$SMPROGRAMS\Engrasamelaland.lnk" "$INSTDIR\${EXENAME}"
   WriteRegStr HKCU "${UNINSTKEY}" "DisplayName" "${APPNAME}"
