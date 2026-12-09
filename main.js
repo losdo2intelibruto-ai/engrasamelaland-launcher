@@ -279,6 +279,7 @@ ipcMain.handle('state:get', async () => {
     pack: { name: pack.name, news: pack.news || [], server: pack.server, ...packSummary() },
     installedVersion: store.installedPack || null,
     running: !!gameProcess,
+    appVersion: app.getVersion(),
   };
 });
 

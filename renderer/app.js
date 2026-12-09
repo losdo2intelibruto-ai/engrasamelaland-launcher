@@ -101,6 +101,7 @@ function renderHome() {
 
 async function refresh() {
   state = await L.getState();
+  if (state.appVersion) $('app-version').textContent = 'v' + state.appVersion;
   if (state.account) {
     show('home');
     renderHome();

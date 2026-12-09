@@ -296,3 +296,4 @@ input[type=range] { width: 100%; accent-color: var(--grass); }
 .update-cloud.failed .update-pct { background: var(--danger); }
 @keyframes flechas-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 @keyframes flechas-gira { to { transform: rotate(360deg); } }
+.app-version { position: fixed; right: 14px; bottom: 10px; z-index: 5; color: rgba(255,255,255,.55); font: 700 12px 'Inter'; text-shadow: 0 1px 3px rgba(0,0,0,.7); pointer-events: none; }

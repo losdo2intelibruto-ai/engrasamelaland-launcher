@@ -1,5 +1,3 @@
-Bejota Studios Launcher v1.2.0
-- El launcher se actualiza solo: cuando hay versión nueva aparece el botón de flechas arriba a la derecha.
-- Los mods se actualizan solos al darle a JUGAR.
-- Lista de cuentas guardadas en cada PC.
-- Camerapture en el modpack (cámaras y fotos en marcos).
+Bejota Studios Launcher v1.2.1
+- Ahora se ve la versión del launcher abajo a la derecha.
+- Actualización de ejemplo para probar el botón de flechas.
