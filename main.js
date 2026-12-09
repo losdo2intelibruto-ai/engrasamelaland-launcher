@@ -16,6 +16,9 @@ const BUNDLED_MRPACK = app.isPackaged
   : path.join(__dirname, 'pack.mrpack');
 const MODPACK_DIR = app.isPackaged ? path.join(process.resourcesPath, 'modpack') : path.join(__dirname, 'modpack');
 const { buildMrpack } = require('./src/packbuilder');
+const { pingServer } = require('./src/serverping');
+const { DiscordPresence } = require('./src/discordrpc');
+const os = require('os');
 
 // El nombre visible del launcher es «Bejota Studios», pero la carpeta de datos
 // (donde safeStorage guarda la cuenta) se queda en la de antes para no perder
@@ -42,10 +45,13 @@ async function readStore() {
     }
     // Base de datos de cuentas de esta PC: lista de nombres guardados.
     // Las instalaciones viejas solo tenían una cuenta: se pasa a la lista.
+    s.settings = s.settings || {};
+    if (!s.settings.ramChosen) s.settings.ramGb = recommendedRam();
+    if (s.settings.discordPresence === undefined) s.settings.discordPresence = true;
     if (!Array.isArray(s.accounts)) s.accounts = s.account ? [{ name: s.account.name, uuid: s.account.uuid, lastUsed: Date.now() }] : [];
     return s;
   } catch {
-    return { settings: { ramGb: 4, autoJoin: false, closeOnLaunch: false }, accounts: [] };
+    return { settings: { ramGb: recommendedRam(), autoJoin: false, closeOnLaunch: false, discordPresence: true }, accounts: [] };
   }
 }
 
@@ -102,6 +108,18 @@ async function syncModpackSource(signal) {
   }
   return modpackSourceDir();
 }
+
+// RAM: cuánta tiene la PC y cuánta conviene darle al juego (deja el resto a Windows).
+function totalRamGb() { return Math.round(os.totalmem() / 1024 ** 3); }
+function recommendedRam() {
+  const t = totalRamGb();
+  if (t <= 6) return 2;
+  if (t <= 8) return 3;
+  if (t <= 12) return 4;
+  if (t <= 16) return 6;
+  return 8;
+}
+function maxRam() { return Math.max(2, Math.min(16, totalRamGb() - 2)); }
 
 function readText(file) {
   try { return fs.readFileSync(file, 'utf8').trim(); } catch { return ''; }
@@ -230,6 +248,39 @@ function createWindow() {
 
 app.whenReady().then(createWindow);
 
+// ---------- Discord Rich Presence ----------
+const presence = new DiscordPresence(config.discordClientId);
+let presenceInfo = bundledInfo;
+function presenceButtons() {
+  const discord = (presenceInfo.links || []).find(l => l.type === 'discord' && l.url);
+  return discord ? [{ label: 'Unirse al Discord', url: discord.url }] : [];
+}
+function presenceLauncher() {
+  presence.set({ details: 'En el launcher', state: presenceInfo.name || 'Engrasamelaland', startTimestamp: Date.now(), largeImageKey: 'logo', largeImageText: presenceInfo.name || 'Engrasamelaland', buttons: presenceButtons() });
+}
+function presenceGame() {
+  presence.set({ details: 'Jugando ' + (presenceInfo.name || 'Engrasamelaland'), state: 'Minecraft 1.21.1 con Fabric', startTimestamp: Date.now(), largeImageKey: 'logo', largeImageText: presenceInfo.name || 'Engrasamelaland', buttons: presenceButtons() });
+}
+function applyPresenceSetting(settings) {
+  if (settings && settings.discordPresence === false) return presence.stop();
+  presence.start();
+  if (gameProcess) presenceGame(); else presenceLauncher();
+}
+app.whenReady().then(async () => {
+  try { presenceInfo = await loadPack(); } catch { /* usa la que trae el launcher */ }
+  const store = await readStore();
+  applyPresenceSetting(store.settings);
+});
+app.on('before-quit', () => presence.stop());
+
+// ---------- estado del server (debajo de Jugar) ----------
+ipcMain.handle('server:status', async () => {
+  const pack = await loadPack().catch(() => bundledInfo);
+  const address = pack && pack.server && pack.server.address;
+  if (!address) return { state: 'unknown' };
+  return pingServer(address);
+});
+
 // ---------- actualización del launcher ----------
 function isNewer(a, b) {
   const pa = String(a).split('.').map(n => parseInt(n, 10) || 0);
@@ -302,10 +353,12 @@ ipcMain.handle('state:get', async () => {
     account: store.account ? { name: store.account.name, uuid: store.account.uuid } : null,
     accounts: listAccounts(store),
     settings: store.settings,
-    pack: { name: pack.name, news: pack.news || [], server: pack.server, ...packSummary() },
+    pack: { name: pack.name, news: pack.news || [], links: pack.links || [], server: pack.server, ...packSummary() },
     installedVersion: store.installedPack || null,
     running: !!gameProcess,
     appVersion: app.getVersion(),
+    ram: { total: totalRamGb(), recommended: recommendedRam(), max: maxRam() },
+    discordAvailable: presence.available,
   };
 });
 
@@ -357,6 +410,7 @@ ipcMain.handle('settings:set', async (_e, settings) => {
   const store = await readStore();
   store.settings = { ...store.settings, ...settings };
   await writeStore(store);
+  applyPresenceSetting(store.settings);
   return store.settings;
 });
 
@@ -412,11 +466,13 @@ ipcMain.handle('play', async () => {
       if (!shown && /Setting user|LWJGL|Backend library/.test(String(d))) {
         shown = true;
         send('game', { state: 'running' });
+        presenceGame();
         if (store.settings && store.settings.closeOnLaunch) win.hide();
       }
     });
     gameProcess.on('exit', code => {
       gameProcess = null;
+      presenceLauncher();
       if (win.isDestroyed()) return;
       win.show();
       send('game', { state: 'closed', code, log: code ? logFile : null });
@@ -527,5 +583,12 @@ ipcMain.handle('skin:markApplied', async () => {
 });
 
 ipcMain.handle('open:log', async () => {
-  shell.openPath(path.join(ROOT, 'ultimo-juego.log'));
+  const file = path.join(ROOT, 'ultimo-juego.log');
+  if (fs.existsSync(file)) shell.showItemInFolder(file);
+  else { await fsp.mkdir(ROOT, { recursive: true }); shell.openPath(ROOT); }
+});
+
+// Enlaces de las redes del evento: solo https.
+ipcMain.handle('open:link', async (_e, url) => {
+  if (typeof url === 'string' && /^https:\/\//.test(url)) shell.openExternal(url);
 });

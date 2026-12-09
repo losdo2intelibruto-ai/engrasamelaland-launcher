@@ -23,6 +23,16 @@
     </div>
   </header>
 
+  <!-- BARRA LATERAL (estilo Eufonia): marca arriba, eventos, y la cuenta abajo -->
+  <nav class="rail" aria-label="Eventos">
+    <img class="rail-brand" src="img/logo-bejota.png" alt="Bejota Studios" />
+    <div class="rail-sep"></div>
+    <button class="rail-event active" type="button" title="Engrasamelaland" aria-current="true">
+      <img src="img/logo-e.png" alt="Engrasamelaland" />
+    </button>
+    <div id="rail-links" class="rail-links hidden"></div>
+  </nav>
+
   <!-- BOTÓN DE ACTUALIZACIÓN (solo aparece si hay una versión nueva) -->
   <button id="btn-update" class="update-cloud hidden" type="button" title="Hay una actualización nueva del launcher" aria-label="Actualizar el launcher">
     <svg viewBox="0 0 48 48" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -59,7 +69,6 @@
   <main id="view-home" class="view hidden">
     <section class="hero">
       <div class="hero-top">
-        <img class="logo-top" src="img/logo-bejota.png" alt="Bejota Studios" />
         <img class="logo-img logo-hero" src="img/logo.png" alt="Engrasamelaland" /><h1 class="hidden" id="server-name">Engrasamelaland</h1>
       </div>
 
@@ -70,42 +79,29 @@
           <button id="btn-cancel" class="btn-cancel hidden" type="button">Cancelar descarga</button>
         </div>
         <p id="play-error" class="error hidden"></p>
-        <button id="btn-play" class="btn-play">JUGAR</button>
+        <div class="play-wrap"><button id="btn-play" class="btn-play">Jugar</button></div>
+        <p id="server-status" class="server-status" aria-live="polite"><span class="dot"></span><span id="server-status-text">Buscando el server…</span></p>
       </div>
     </section>
-
-    <!-- NOVEDADES (abajo a la derecha) -->
-    <aside id="news" class="news hidden" aria-label="Novedades">
-      <div class="news-head">
-        <span class="news-tag">NOVEDADES</span>
-        <span class="news-nav">
-          <button id="news-prev" type="button" aria-label="Anterior">‹</button>
-          <span id="news-count" class="news-count"></span>
-          <button id="news-next" type="button" aria-label="Siguiente">›</button>
-        </span>
-      </div>
-      <div id="news-title" class="news-title"></div>
-      <div id="news-body" class="news-body"></div>
-    </aside>
 
     <!-- Esquina inferior: cabeza (abajo) + tuerca (arriba de ella al pasar el mouse); la tuerca desplaza el menú -->
     <div class="corner-cluster" id="corner-cluster">
       <div class="corner-menu" id="corner-menu">
         <div class="player-name" id="player-name">—</div>
-        <div class="muted small corner-sub">Modo sin conexión</div>
-        <div class="muted small">Cuentas</div>
+        <div class="corner-sub">Juegas sin cuenta de Microsoft</div>
+        <div class="corner-label">Tus nombres en esta PC</div>
         <div id="corner-accounts" class="account-list"></div>
         <form id="name-form" class="name-form" autocomplete="off">
           <input id="in-nombre" type="text" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Agregar nombre" title="De 3 a 16 caracteres: letras, números o _" />
           <button id="btn-nombre" class="side-btn name-btn" type="submit">＋ Agregar y usar</button>
           <p id="name-error" class="error hidden"></p>
         </form>
-        <button id="btn-skin" class="side-btn corner-item">👕 Mi skin</button>
+        <button id="btn-skin" class="side-btn corner-item">Mi skin</button>
         <div class="corner-divider"></div>
-        <button id="btn-settings" class="side-btn corner-item">⚙ Ajustes</button>
-        <button id="btn-folder" class="side-btn corner-item">📁 Carpeta del juego</button>
-        <button id="btn-logout" class="side-btn corner-item">⎋ Cambiar de cuenta</button>
-        <div class="pack-info small muted corner-pack">Minecraft <span id="mc-version">—</span> · Fabric · <span id="mod-count">—</span> mods · pack v<span id="pack-version">—</span></div>
+        <button id="btn-settings" class="side-btn corner-item">Ajustes</button>
+        <button id="btn-folder" class="side-btn corner-item">Abrir la carpeta del juego</button>
+        <button id="btn-logout" class="side-btn corner-item">Cambiar de cuenta</button>
+        <div class="corner-pack">Minecraft <span id="mc-version">—</span> con Fabric<br><span id="mod-count">—</span> mods, modpack v<span id="pack-version">—</span></div>
       </div>
       <div class="corner-head" id="corner-head" title="Tu nombre y tu skin">
         <div class="avatar-ring"><canvas id="head" width="48" height="48"></canvas></div>
@@ -114,15 +110,35 @@
     </div>
   </main>
 
+  <button id="btn-help" class="help-btn" type="button" title="¿Qué hacer si tienes un error?" aria-label="Ayuda">?</button>
   <div id="app-version" class="app-version" title="Versión del launcher"></div>
+
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="card modal-card help-card">
+      <h2 id="help-title">¿Qué hacer si tienes un error?</h2>
+      <ol class="help-steps">
+        <li><b>Cierra el launcher y ábrelo otra vez.</b> Muchas veces se arregla solo.</li>
+        <li><b>Mira debajo de Jugar.</b> Si dice que el server está apagado, hay que esperar a que un admin lo prenda.</li>
+        <li><b>Si el juego se cierra solo</b>, abre Ajustes y toca Abrir registros. Guarda el archivo que se marca.</li>
+        <li><b>Pide ayuda en el Discord del evento</b> y manda ese archivo.</li>
+      </ol>
+      <div class="modal-actions">
+        <button id="btn-help-discord" class="side-btn hidden" type="button">Abrir el Discord</button>
+        <button id="btn-help-close" class="btn-primary" type="button">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <!-- AJUSTES -->
   <div id="settings" class="modal hidden" role="dialog" aria-modal="true">
     <div class="card modal-card">
       <h2>Ajustes</h2>
-      <label class="row">Memoria RAM para el juego: <strong><span id="ram-label">4</span> GB</strong></label>
+      <label class="row" for="in-ram">Memoria RAM para el juego: <strong><span id="ram-label">4</span> GB</strong></label>
       <input id="in-ram" type="range" min="2" max="12" step="1" />
+      <p id="ram-hint" class="ram-hint"></p>
       <label class="toggle"><input id="in-close" type="checkbox" /> Ocultar el launcher mientras juego</label>
+      <label class="toggle" id="row-discord"><input id="in-discord" type="checkbox" /> Mostrar en Discord lo que estoy jugando</label>
+      <button id="btn-logs" class="side-btn settings-logs" type="button">Abrir registros</button>
       <div class="modal-actions">
         <button id="btn-settings-close" class="btn-primary">Listo</button>
       </div>
@@ -153,7 +169,7 @@
           <div id="skin-steps" class="skin-steps small hidden">
             <strong>Para que todos la vean en el server</strong> (solo la primera vez o cuando la cambies):
             <ol>
-              <li>Dale a <b>JUGAR</b>. La ruta de tu skin se copia sola.</li>
+              <li>Dale a <b>Jugar</b>. La ruta de tu skin se copia sola.</li>
               <li>Dentro del server pulsa <b>K</b> y entra en la pestaña de <b>archivo local</b>.</li>
               <li>Pega con <b>Ctrl+V</b>, elige los brazos y dale a aplicar.</li>
             </ol>

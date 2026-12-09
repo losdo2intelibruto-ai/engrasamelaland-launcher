@@ -17,5 +17,12 @@
       "title": "Sin cuenta, sin lío",
       "body": "Se juega con tu nombre nada más. Usa siempre el mismo nombre para no perder tus cosas."
     }
+  ],
+  "links": [
+    {
+      "type": "discord",
+      "url": "https://discord.gg/nAfHrGmbe4",
+      "label": "Discord de Engrasamelaland"
+    }
   ]
 }

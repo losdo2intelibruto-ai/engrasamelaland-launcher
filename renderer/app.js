@@ -96,26 +96,17 @@ function renderHome() {
   $('in-ram').value = settings.ramGb || 4;
   $('ram-label').textContent = settings.ramGb || 4;
   $('in-close').checked = !!settings.closeOnLaunch;
+  const ram = state.ram;
+  if (ram) {
+    $('in-ram').max = ram.max;
+    $('ram-hint').textContent = `Tu PC tiene ${ram.total} GB. Te recomendamos ${ram.recommended} GB.`;
+  }
+  $('in-discord').checked = settings.discordPresence !== false;
+  $('row-discord').classList.toggle('hidden', !state.discordAvailable);
+  renderLinks(pack.links || []);
   if (state.running) setPlaying('running');
-  renderNews(pack.news || []);
 }
 
-// ---------- novedades ----------
-let newsIdx = 0;
-let newsList = [];
-function renderNews(list) {
-  newsList = list.filter(n => n && (n.title || n.body));
-  $('news').classList.toggle('hidden', !newsList.length);
-  if (!newsList.length) return;
-  if (newsIdx >= newsList.length) newsIdx = 0;
-  const n = newsList[newsIdx];
-  $('news-title').textContent = n.title || '';
-  $('news-body').textContent = n.body || '';
-  $('news-count').textContent = `${newsIdx + 1}/${newsList.length}`;
-  $('news-prev').disabled = $('news-next').disabled = newsList.length < 2;
-}
-$('news-prev').addEventListener('click', () => { newsIdx = (newsIdx - 1 + newsList.length) % newsList.length; renderNews(newsList); });
-$('news-next').addEventListener('click', () => { newsIdx = (newsIdx + 1) % newsList.length; renderNews(newsList); });
 
 async function refresh() {
   state = await L.getState();
@@ -201,7 +192,7 @@ function setPlaying(mode) {
   const btn = $('btn-play');
   if (mode === 'idle') {
     btn.disabled = false;
-    btn.textContent = 'JUGAR';
+    btn.textContent = 'Jugar';
     $('progress').classList.add('hidden');
     $('btn-cancel').classList.add('hidden');
   } else if (mode === 'busy') {
@@ -348,6 +339,8 @@ $('btn-skin-clear').addEventListener('click', async () => { await renderSkin(awa
 $('btn-settings-close').addEventListener('click', async () => {
   state.settings = await L.setSettings({
     ramGb: Number($('in-ram').value),
+    ramChosen: Number($('in-ram').value) !== (state.settings && state.settings.ramGb) || !!(state.settings && state.settings.ramChosen),
+    discordPresence: $('in-discord').checked,
     closeOnLaunch: $('in-close').checked,
   });
   $('settings').classList.add('hidden');
@@ -390,3 +383,49 @@ $('btn-update').addEventListener('click', async () => {
   $('update-pct').textContent = '✔';
 });
 L.on('update-progress', ({ percent }) => { $('update-pct').textContent = percent + '%'; });
+
+// ---------- estado del server ----------
+async function refreshServerStatus() {
+  const box = $('server-status');
+  let r;
+  try { r = await L.serverStatus(); } catch { r = { state: 'unknown' }; }
+  box.dataset.state = r.state;
+  $('server-status-text').textContent =
+    r.state === 'online' ? `Server abierto: ${r.online} de ${r.max} jugadores`
+    : r.state === 'offline' ? 'El server está apagado'
+    : 'No se pudo ver el estado del server';
+}
+refreshServerStatus();
+setInterval(refreshServerStatus, 60000);
+
+// ---------- registros y ayuda ----------
+$('btn-logs').addEventListener('click', () => L.openLog());
+$('btn-help').addEventListener('click', () => $('help-modal').classList.remove('hidden'));
+$('btn-help-close').addEventListener('click', () => $('help-modal').classList.add('hidden'));
+$('btn-help-discord').addEventListener('click', () => { const d = discordLink(); if (d) L.openLink(d); });
+
+// ---------- redes del evento (barra lateral) ----------
+const LINK_ICONS = {
+  discord: '<path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.8a16.8 16.8 0 0 0 5.1 2.6l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3a10.8 10.8 0 0 1-1.7.8l1.1 1.7a16.8 16.8 0 0 0 5.1-2.6c.4-4.4-.7-8.2-3-11.5ZM8.5 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z" fill="currentColor"/>',
+};
+const LINK_NAMES = { discord: 'Discord' };
+let currentLinks = [];
+function discordLink() { const d = currentLinks.find(l => l.type === 'discord'); return d && d.url; }
+function renderLinks(links) {
+  currentLinks = links.filter(l => l && l.type === 'discord' && /^https:\/\//.test(l.url || ''));
+  const box = $('rail-links');
+  box.textContent = '';
+  box.classList.toggle('hidden', !currentLinks.length);
+  for (const l of currentLinks) {
+    const type = 'discord';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rail-link';
+    b.title = l.label || LINK_NAMES[type];
+    b.setAttribute('aria-label', b.title);
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">' + LINK_ICONS[type] + '</svg>';
+    b.addEventListener('click', () => L.openLink(l.url));
+    box.append(b);
+  }
+  $('btn-help-discord').classList.toggle('hidden', !discordLink());
+}

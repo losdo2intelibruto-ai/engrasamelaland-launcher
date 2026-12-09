@@ -12,10 +12,12 @@ contextBridge.exposeInMainWorld('launcher', {
   setSettings: s => ipcRenderer.invoke('settings:set', s),
   play: () => ipcRenderer.invoke('play'),
   checkUpdate: () => ipcRenderer.invoke('update:check'),
+  serverStatus: () => ipcRenderer.invoke('server:status'),
   installUpdate: () => ipcRenderer.invoke('update:install'),
   cancelPlay: () => ipcRenderer.invoke('play:cancel'),
   openFolder: () => ipcRenderer.invoke('open:folder'),
   openLog: () => ipcRenderer.invoke('open:log'),
+  openLink: url => ipcRenderer.invoke('open:link', url),
   skin: {
     get: () => ipcRenderer.invoke('skin:get'),
     pickFile: model => ipcRenderer.invoke('skin:pickFile', { model }),

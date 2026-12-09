@@ -196,12 +196,8 @@ input:focus { border-color: var(--grass); box-shadow: 0 0 0 3px rgba(255,255,255
 .server-name { font-size: 40px; margin: 14px 0 8px; color: #fff; text-shadow: 4px 4px 0 rgba(0,0,0,.5); }
 .server-ip { margin: 12px 0 0; color: var(--muted); font-weight: 600; text-align: center; }
 
-.news { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 24px; }
-.news-card { padding: 16px; }
-.news-card h3 { margin: 0 0 6px; font-size: 15px; }
-.news-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
-.play-zone { margin-top: auto; display: grid; gap: 12px; justify-items: center; width: 100%; padding-bottom: 7vh; }
+.play-zone { margin-top: auto; display: grid; gap: 12px; justify-items: center; width: 100%; padding-bottom: 3vh; }
 .btn-play {
   width: min(460px, 82vw); height: 58px; border: 1px solid rgba(255,255,255,.28); cursor: pointer;
   background: rgba(10,18,36,.38); backdrop-filter: blur(10px);
@@ -298,14 +294,86 @@ input[type=range] { width: 100%; accent-color: var(--grass); }
 @keyframes flechas-gira { to { transform: rotate(360deg); } }
 .app-version { position: fixed; right: 14px; bottom: 10px; z-index: 5; color: rgba(255,255,255,.55); font: 700 12px 'Inter'; text-shadow: 0 1px 3px rgba(0,0,0,.7); pointer-events: none; }
 
-/* ---------- novedades ---------- */
-.news { position: fixed; right: 16px; bottom: 34px; z-index: 6; width: 240px; padding: 12px 14px; border-radius: 14px; background: rgba(16,20,28,.72); border: 1px solid var(--line); backdrop-filter: blur(14px); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
-.news-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.news-tag { font: 800 10px 'Inter'; letter-spacing: 2px; color: rgba(255,255,255,.7); }
-.news-nav { display: flex; align-items: center; gap: 4px; }
-.news-nav button { width: 22px; height: 22px; border: 0; border-radius: 6px; background: rgba(255,255,255,.08); color: #fff; font: 700 15px/1 'Inter'; cursor: pointer; }
-.news-nav button:hover { background: rgba(255,255,255,.18); }
-.news-nav button:disabled { opacity: .3; cursor: default; }
-.news-count { font: 700 11px 'Inter'; color: rgba(255,255,255,.6); min-width: 26px; text-align: center; }
-.news-title { font: 800 14px 'Inter'; color: #fff; margin-bottom: 4px; }
-.news-body { font: 500 12.5px/1.45 'Inter'; color: rgba(255,255,255,.8); }
+
+/* ================= estilo Eufonia ================= */
+/* fondo cinematográfico: bordes oscuros, base que se funde a negro y luz suave sobre el logo */
+.sky::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 40% at 55% 28%, rgba(255,255,255,.14), transparent 70%),
+    radial-gradient(ellipse 110% 85% at 55% 42%, transparent 40%, rgba(0,0,0,.78) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 22%, transparent 48%, rgba(0,0,0,.92) 100%); }
+
+/* barra lateral fina */
+.rail { position: fixed; left: 0; top: 40px; bottom: 0; width: 72px; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 14px;
+  background: rgba(4,7,13,.72); backdrop-filter: blur(16px); border-right: 1px solid rgba(255,255,255,.06); }
+.rail-brand { width: 50px; height: auto; opacity: .95; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.rail-sep { width: 32px; height: 1px; background: rgba(255,255,255,.14); }
+.rail-event { width: 46px; height: 46px; padding: 0; border-radius: 50%; border: 2px solid transparent; background: rgba(255,255,255,.06); cursor: pointer; display: grid; place-items: center; overflow: hidden; transition: border-color .15s, transform .15s; }
+.rail-event img { width: 70%; height: 70%; object-fit: contain; image-rendering: pixelated; }
+.rail-event:hover { transform: scale(1.06); }
+.rail-event.active { border-color: #fff; box-shadow: 0 0 18px rgba(255,255,255,.25); }
+.rail-event.active::before { content: ''; position: absolute; left: 0; width: 4px; height: 26px; border-radius: 0 4px 4px 0; background: #fff; }
+.rail-event { position: relative; }
+.rail-event.active::before { left: -13px; }
+
+/* contenido a la derecha de la barra */
+.view { margin-left: 72px; width: calc(100% - 72px); }
+.corner-cluster { left: 10px; bottom: 14px; }
+.corner-menu { bottom: 0; left: calc(100% + 16px); transform: translateX(-8px); }
+.corner-cluster.menu-open .corner-menu { transform: none; }
+
+/* botón Jugar de vidrio */
+.btn-play { width: min(380px, 70vw); height: 56px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.10); backdrop-filter: blur(16px); font: 600 18px 'Inter'; letter-spacing: .3px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12); }
+.btn-play:hover { background: rgba(255,255,255,.18); }
+
+/* ================= identidad propia (frontend-design) =================
+   Noche dominicana en vez de negro genérico; blanco como único acento;
+   letra pixel solo donde se siente el juego; el botón Jugar es lo memorable. */
+:root { --noche: #00152f; --noche-vidrio: rgba(0,21,47,.80); --bruma: rgba(255,255,255,.62); --linea: rgba(255,255,255,.14); --panel: var(--noche-vidrio); --line: var(--linea); --muted: var(--bruma); }
+
+.rail { background: rgba(0,14,32,.82); border-right-color: var(--linea); }
+
+/* botón Jugar: vidrio redondeado (estilo anterior) */
+.btn-play { font: 600 18px 'Inter'; letter-spacing: .3px; height: 58px; border-radius: 12px; border: 1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.10); backdrop-filter: blur(16px); clip-path: none;
+  box-shadow: 0 12px 34px rgba(0,8,20,.45), inset 0 1px 0 rgba(255,255,255,.12); text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.btn-play:hover { background: rgba(255,255,255,.18); }
+.btn-play:active { transform: translateY(1px); }
+.btn-play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* menú de cuenta: panel azul noche, jerarquía por tipografía, sin iconos de relleno */
+.corner-menu { background: var(--noche-vidrio); border-color: var(--linea); border-radius: 8px; box-shadow: 0 20px 50px rgba(0,8,20,.6); }
+.player-name { font: 600 16px 'Inter'; color: #fff; }
+.corner-sub { font: 400 12px 'Inter'; color: var(--bruma); margin: 2px 0 8px; }
+.corner-label { font: 600 12px 'Inter'; color: var(--bruma); margin: 6px 0 2px; }
+.corner-item { justify-content: flex-start; padding-left: 12px; }
+.corner-pack { font: 400 11.5px/1.5 'Inter'; color: var(--bruma); padding: 6px 4px 0; }
+
+/* entrada */
+.login-card { background: var(--noche-vidrio); border-radius: 8px; }
+
+/* foco visible con teclado en todo lo clicable */
+button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* estado del server: una línea discreta, centrada bajo Jugar */
+.server-status { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0 0; font: 400 13px 'Inter'; color: rgba(255,255,255,.78); text-shadow: 0 1px 4px rgba(0,8,20,.7); }
+.server-status .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); flex: none; }
+.server-status[data-state="online"] .dot { background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.18); }
+.server-status[data-state="offline"] .dot { background: transparent; border: 1.5px solid rgba(255,255,255,.6); }
+
+
+/* ---------- RAM recomendada, registros, ayuda y redes ---------- */
+.ram-hint { margin: -2px 0 8px; font: 400 12.5px 'Inter'; color: var(--bruma); }
+.settings-logs { justify-self: start; margin-top: 4px; padding: 8px 14px; border: 1px solid var(--linea); border-radius: 8px; }
+.help-btn { position: fixed; right: 14px; bottom: 32px; z-index: 6; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(0,21,47,.6); backdrop-filter: blur(10px); color: #fff; font: 600 14px 'Inter'; cursor: pointer; }
+.help-btn:hover { background: rgba(255,255,255,.16); }
+.help-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.help-card { max-width: 460px; }
+.help-steps { margin: 6px 0 14px; padding-left: 20px; display: grid; gap: 10px; font: 400 14px/1.5 'Inter'; color: rgba(255,255,255,.88); }
+.help-steps b { color: #fff; font-weight: 600; }
+.rail-links { position: absolute; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--linea); margin: 0 14px; }
+.rail-link { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.rail-link:hover { background: rgba(255,255,255,.16); }
+.rail-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
