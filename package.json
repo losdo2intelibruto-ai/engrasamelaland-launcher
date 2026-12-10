@@ -1,7 +1,7 @@
 {
   "name": "bejota-studios-launcher",
   "productName": "Bejota Studios",
-  "version": "1.3.0",
+  "version": "1.4.2",
   "description": "Launcher del server Engrasamelaland: instala Minecraft, Fabric y el modpack con un botón.",
   "main": "main.js",
   "license": "MIT",
