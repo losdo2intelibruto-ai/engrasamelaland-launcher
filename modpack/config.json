@@ -81,7 +81,25 @@
     "terrablender",
     "corgilib",
     "oh-the-trees-youll-grow",
-    "geckolib"
+    "geckolib",
+    "farmhouse-decorations",
+    "block-pack",
+    "lets-do-furniture",
+    "immersive-furniture",
+    "amendments",
+    "dusty-decorations",
+    "macaws-doors",
+    "item-borders",
+    "tiny-item-animations",
+    "immersive-paintings",
+    "smooth-gui",
+    "explosive-enhancement",
+    "immersive-damage-indicators",
+    "waterframes",
+    "sound",
+    "entity-model-features",
+    "entitytexturefeatures",
+    "emf-compat-core"
   ],
   "modPins": {
     "simple-voice-chat": "fabric-1.21.1-2.6.27",
@@ -160,6 +178,24 @@
       "sha1": "126fd5db436f41b68f6d742353012f7277e381f8",
       "sha512": "e04e400b0cf69b879dcc5ae199a1a805b650102f2411983f06afb2191e594b712e76d7017ee117ab97b0eeee1302c86544ab34d8af215ce278004eea895191b7",
       "size": 2092576
+    },
+    {
+      "file": "StageBox-Mod-1.1.1-Fabric-1.21.1.jar",
+      "title": "StageBox",
+      "version": "1.1.1",
+      "url": "https://mediafilez.forgecdn.net/files/8790/568/StageBox-Mod-1.1.1-Fabric-1.21.1.jar",
+      "sha1": "4dc4f524010bbd26562363f670071afc4e4f3c86",
+      "sha512": "21c4fac9b09c474e90961736fad29a432941cfa79b026c9cffceb19e468607477b13fcb648efe3685c4926a20594ea5c2ba507b203419c420a3f9de3521ddf09",
+      "size": 1111421
+    },
+    {
+      "file": "touch_n_motion_fabric_1.21.1_1.0.5.jar",
+      "title": "Touch'n Motion",
+      "version": "1.0.5",
+      "url": "https://mediafilez.forgecdn.net/files/9524/861/touch_n_motion_fabric_1.21.1_1.0.5.jar",
+      "sha1": "0eaa39af56b7a21cd27f78f736abd97b4be6dac4",
+      "sha512": "59514928443e2d92af881547387ae1ab7a742b633ae4eab0e3fe7bea303c740bbf1cd53bcfdad706c1c33ee4eb1e9993f45fe37613a6b130f3bed045f0266285",
+      "size": 1121989
     }
   ],
   "datapacks": [
@@ -170,6 +206,11 @@
       "file": "BejotaMC-texturas.zip",
       "url": "https://download.mc-packs.net/pack/bc2ddd2f28ba092807e7221b9442691ba09f498e.zip",
       "sha1": "bc2ddd2f28ba092807e7221b9442691ba09f498e"
+    },
+    {
+      "file": "FA-Player-v1.1.zip",
+      "url": "https://cdn.modrinth.com/data/TAIMVZCL/versions/Wj7NeGjP/FA%2BPlayer-v1.1.zip",
+      "sha1": "122e397af111e3dc5fb6b60004aad9464980f13a"
     }
   ]
 }

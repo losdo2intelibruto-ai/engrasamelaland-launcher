@@ -1,47 +1,94 @@
-# Server Engrasamelaland — Fabric 1.21.1 (lo que hay instalado en Aternos)
+# Server Engrasamelaland - Fabric 1.21.1 en Hostinger (mods del servidor)
 
-Hecho por Claude el 8 dic 2026, noche. Mundo nuevo (el de 26.3 se borró al reinstalar, con permiso de Berny).
-Ajustes: Cracked activado (online-mode=false), MOTD tricolor, Fabric 1.21.1 (loader 0.20.1, Java 21).
+Destino actual: **Hostinger** (Game Panel, Server Type = Fabric, Minecraft 1.21.1, Java 21, `online-mode=false`).
+Paquete listo para subir: `server-hostinger/` + `Engrasamelaland-hostinger.zip` (guia en `server-hostinger/LEEME-hostinger.md`).
+Lista oficial en formato maquina: `server/mods-servidor.json` (el chequeo `scripts/chequear-server.mjs` la compara con `modpack/config.json`).
 
-**Para OpenChamber / el launcher:** todo mod marcado "cliente + server" tiene que estar también en
-`modpack/config.json` y en una versión compatible con la del server, o el jugador no podrá entrar.
+## Mods del servidor (slugs de Modrinth)
 
-## Cliente + server (obligatorios en el modpack)
-| Mod | Versión en el server | Slug de Modrinth |
-|---|---|---|
-| Fabric API | 0.116.19+1.21.1 | fabric-api |
-| Traveler's Backpack | 1.21.1-10.1.40 | travelersbackpack |
-| Waystones (+ Balm) | 21.1.48 | waystones |
-| Lootr | 1.21.1-1.11.38.127 | lootr |
-| Friends & Foes (+ Resourceful Lib) | 5.0.6 | friends-and-foes |
-| Naturalist | 2.0.7 | naturalist |
-| Simple Voice Chat | 1.21.1-2.6.27 | simple-voice-chat |
-| Carry On | 2.2.6 | carry-on |
-| Variants & Ventures | 1.0.30 | variants-and-ventures |
-| Ancient Structures (+ Fusion, Dawn of Time, Armor of the Ages) | 0.1.2 | ancient-structures |
-| Forest Ruins | 1.0.0 | forest-ruins |
-| Emotecraft | 2.4.12 | emotecraft |
-| Better Combat (+ playerAnimator, Cloth Config) | 2.4.0 | better-combat |
-| Promenade | 6.0.1 | promenade |
-| **Supplementaries** (+ Moonlight Lib) — NUEVO | 1.21.1-4.1.4 | supplementaries |
-| **Artifacts** — NUEVO | Fabric 13.2.4 | artifacts |
-| **Alex's Mobs** (+ Citadel) — NUEVO | Fabric 1.21.1 v1.4.0 | alexs-mobs-continued (verificar que sea el mismo jar) |
-| Towns and Towers (mod, + Cristel Lib) | 1.13.11 | towns-and-towers (versión **mod**, no datapack) |
-| Terralith (mod, + Lithostitched) | 2.6.2 Fabric Mod | terralith |
-| Nullscape (mod) | 1.2.14 | nullscape |
-| Incendium (mod) | 5.4.4 | incendium |
-| Dungeons and Taverns | 4.4.4 (mod) | dungeons-and-taverns |
-| Explorify (mod) | 1.6.6 | explorify |
-| Jodek's Mob Heads (mod) | 5.0.0+mc1.21.1 | jodeks-mob-heads |
+- `fabric-api`
+- `owo-lib`
+- `lavender`
+- `handcrafted`
+- `comforts`
+- `farmers-delight-refabricated`
+- `displaycase`
+- `travelersbackpack`
+- `waystones`
+- `lootr`
+- `friends-and-foes`
+- `naturalist`
+- `simple-voice-chat`
+- `carry-on`
+- `variants-and-ventures`
+- `ancient-structures`
+- `forest-ruins`
+- `emotecraft`
+- `better-combat`
+- `promenade`
+- `supplementaries`
+- `artifacts`
+- `towns-and-towers`
+- `terralith`
+- `nullscape`
+- `incendium`
+- `dungeons-and-taverns`
+- `explorify`
+- `mob-heads`
+- `camerapture`
+- `essential-commands`
+- `veinminer`
+- `tab-was-taken`
+- `styled-chat`
+- `styled-nicknames`
+- `fallingtree`
+- `fabrictailor`
+- `lithium`
+- `ferrite-core`
+- `servercore`
+- `when-dungeons-arise`
+- `morefoodmod`
+- `player-revive`
+- `traveler-tool-belt`
+- `moving-elevators`
+- `spartanshieldsunofficial`
+- `terrablender`
+- `corgilib`
+- `oh-the-trees-youll-grow`
+- `geckolib`
+- `farmhouse-decorations`
+- `block-pack`
+- `lets-do-furniture`
+- `immersive-furniture`
+- `amendments`
+- `dusty-decorations`
+- `macaws-doors`
+- `waterframes`
+- `immersive-paintings`
 
-## Solo server (no hacen falta en el modpack)
-Essential Commands, Universal Graves (+ Polymer), VeinMiner (+ Fabric Language Kotlin), TAB, Styled Chat,
-Styled Nicknames, FallingTree, FabricTailor, Lithium, FerriteCore, ServerCore, **When Dungeons Arise** (NUEVO, solo server).
+## Fuera de Modrinth (CurseForge/GitHub, van como jars en `mods/`)
+
+- Alex's Mobs (Fabric) 1.21.1-1.4.0
+- Citadel (Fabric) 1.2.0
+- Player Corpse Detailed (Fabric) 1.6.0
+- Spartan Weaponry (Unofficial Port) 3.2.1.3 (Fabric 1.21.1)
+- SecurityCraft (Fabric) 0.7
+- Curios Fabric 9.7.1
+- GeminiLib 1.0.6
+- Oh The Biomes We've Gone 2.6.4
+- BiblioCraft Legacy (Expanded) 1.2.0 (Fabric)
+- StageBox 1.1.1 (Fabric 1.21.1, CurseForge)
+- Touch'n Motion 1.0.5 (Fabric 1.21.1, CurseForge)
+
+## Solo cliente (van en el pack del launcher, no en el server)
+
+- `watermedia-binaries`
+
+- Animacion de jugador: EMF (`entity-model-features`), ETF (`entitytexturefeatures`) y EMF Compat: Core (`emf-compat-core`) son solo cliente; **Touch'n Motion** va en cliente y en servidor (jar en `mods/`).
+- El pack de animacion de jugador activo en el cliente es **FA Player Extension** (resource pack), no Fresh Moves.
 
 ## Notas
-- Los datapacks de mundo (Terralith, T&T, D&T, Incendium, Nullscape, Explorify, Mob Heads) ahora van como **mods**
-  en el server. En el cliente pueden seguir como datapacks globales o como mods, pero si se dejan como mods el server
-  y el cliente comparten la misma versión.
-- Los configs de estética (`server/config/tab`, `server/config/styledchat`) hay que revisarlos para las versiones
-  de 1.21.1: TAB 5.5.1 y Styled Chat 2.6.1 (en 26.3 eran TAB 6 y Styled Chat 2.14). El config de Styled Chat 2.6
-  usa el mismo formato general; TAB 5.x usa el formato viejo descrito en `server/LEEME-servidor.md`.
+
+- Los datapacks de mundo van como mods en el server (la lista de arriba ya es la del servidor).
+- `world/datapacks/` del paquete trae domino (`Engrasamelaland-domino`) + Sleep.
+- La IP:puerto exacta la asigna Hostinger; con ese dato se actualiza `launcher-info.json` (`server.address`).

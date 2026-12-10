@@ -1,7 +1,7 @@
-# Engrasamelaland — archivos para el server (Aternos)
+# Engrasamelaland — archivos para el server (Hostinger)
 
-Estos archivos NO van en el launcher: van en el **server** (`Engrasamelaland.aternos.me`, Fabric 1.21.1 — ver `MODS-SERVER-1.21.1.md`).
-En Aternos: pestaña **Archivos** → sube cada archivo a la ruta que dice arriba, luego reinicia el server.
+Estos archivos NO van en el launcher: van en el **server** (tu servidor en Hostinger (la IP:puerto exacta la da el Game Panel), Fabric 1.21.1 — ver `MODS-SERVER-1.21.1.md`).
+En Hostinger: abre el **File Manager** del Game Panel → sube cada archivo a la ruta que dice arriba, luego reinicia el server.
 
 ## 1. TAB — cabecera/pie al pulsar TAB
 
@@ -9,7 +9,7 @@ En Aternos: pestaña **Archivos** → sube cada archivo a la ruta que dice arrib
 - `config/tab/animations.yml`
 
 Ojo: `config.yml` trae **solo** las secciones `header-footer` y `bossbar`.
-Si en Aternos ya existe `config/tab/config.yml` (lo genera TAB solo la primera vez que arranca),
+Si en Hostinger ya existe `config/tab/config.yml` (lo genera TAB solo la primera vez que arranca),
 **no lo reemplaces entero**: abre el que ya existe y copia dentro estas dos secciones con el mismo nombre.
 TAB 5.5.1 (la del server 1.21.1) usa el formato con `designs:` → `default:` → `header:`/`footer:`,
 igual que el archivo de esta carpeta. No pongas `header:`/`footer:` directos bajo `header-footer:`:
@@ -42,7 +42,7 @@ dentro del archivo que haya generado.
 ## 3. Mensaje de bienvenida al entrar (Essential Commands, MOTD propio)
 
 Esto es **un fragmento**: no reemplaces el `EssentialCommands.properties` entero.
-En Aternos abre `config/EssentialCommands.properties` y cambia estas dos claves:
+En Hostinger abre `config/EssentialCommands.properties` en el File Manager y cambia estas dos claves:
 
 ```properties
 enable_motd=true
@@ -54,7 +54,7 @@ Con eso, al entrar el jugador recibe ese mensaje solo él, y `/motd` lo vuelve a
 
 ## 4. MOTD del server en la lista de servidores
 
-En Aternos (ajustes del server / `server.properties`), pon este MOTD
+En Hostinger (Game Panel / `server.properties` en el File Manager), pon este MOTD
 (`§` = símbolo de sección, así tal cual):
 
 ```
@@ -63,28 +63,20 @@ En Aternos (ajustes del server / `server.properties`), pon este MOTD
 
 No tocar `online-mode=false` (el evento es sin cuenta, con nombre nada más).
 
-## 5. Mods nuevos del pack 1.1.0 (instalar también en Aternos)
+## 5. Mods del server (paquete completo en Hostinger)
 
-Estos mods ya entraron en el pack del launcher (v1.1.0) y hay que instalarlos
-**también en el server** (misma versión de Fabric 26.3, desde la página de Mods
-de Aternos) antes de que los jugadores entren con ellos — si no, el juego los
-saca al conectar por mods faltantes:
+La lista oficial esta en `MODS-SERVER-1.21.1.md` de esta carpeta (y en `mods-servidor.json`).
+El paquete listo para subir a Hostinger va en `server-hostinger/` (carpeta del launcher):
+`mods/` ya trae todos los jars de servidor, `config/` el TAB/Styled Chat/MOTD y `world/datapacks/` domino + Sleep.
+Sube el contenido del zip `Engrasamelaland-hostinger.zip` extraido en la raiz del servidor
+(Game Panel: **Minecraft -> Server and Startup -> Server Type = Fabric**, Minecraft 1.21.1, Java 21,
+luego File Manager -> subir zip -> Extract here -> Start). Guia completa: `server-hostinger/LEEME-hostinger.md`.
 
-- **Waystones** — teletransporte entre waystones descubiertos.
-- **Lootr** — botín individual por jugador (cofres de estructuras sin pelear).
-- **Friends & Foes** — criaturas nuevas (ilusionista, abejas de hielo…).
-- **Naturalist** — más animales y vida silvestre.
-- **Simple Voice Chat** — voz por proximidad. Ojo: en Aternos el puerto de voz
-  puede requerir configuración extra (UDP); si el chat de voz no conecta,
-  revisar la config del mod (`config/voicechat/`) en el server.
+**Simple Voice Chat**: necesita un puerto UDP extra en Hostinger; tras el primer arranque ponlo en
+`config/voicechat/voicechat-server.properties` (clave `port=`). Sin ese puerto el server funciona igual, pero sin voz.
 
-**Traveler's Backpack** ya estaba en ambos lados.
-
-En la tanda siguiente (pack v1.3.0) entraron además: Carry On, Variants & Ventures, Ancient Structures, Forest Ruins, Emotecraft, Better Combat y Promenade (también van en el server), más World Explorer. Solo-cliente (no van en Aternos): Advancement Plaques, Item Highlighter, LambDynamicLights, Boat Item View y Shoulder Surfing Reloaded. JEI también es solo cliente.
-
-Pendientes porque aún no tienen versión Fabric para 26.3 en Modrinth
-(reintentar cuando salgan y agregarlos a `modpack/config.json`):
-Supplementaries, Artifacts, Alex's Mobs y When Dungeons Arise.
+Mods solo cliente (van en el pack, no en el server): los de animacion/interfaz listados en MODS-SERVER.
+Touch'n Motion va en ambos lados (cliente en el pack + jar en `mods/` del server).
 
 ## Paleta usada
 
@@ -95,12 +87,12 @@ así que el texto usa versiones claras de la misma familia
 
 ## Al terminar
 
-Reinicia el server en Aternos y entra con el launcher:
+Reinicia el server en Hostinger y entra con el launcher:
 
 1. Chat: escribe algo → debe verse `[RD] TuNombre » mensaje`.
 2. Pulsa TAB → cabecera tricolor con tu saludo rotando y pie con la IP.
 3. Sal y vuelve a entrar → mensaje de entrada verde + bienvenida del MOTD.
 
-Comando útil si algo no carga: mira el log de Aternos buscando el nombre del mod
+Comando útil si algo no carga: mira el log de Hostinger buscando el nombre del mod
 (`TAB`, `Styled Chat`). Si TAB reescribió el `config.yml`, compara la sección
 `header-footer` con la tuya antes de volver a subir nada.

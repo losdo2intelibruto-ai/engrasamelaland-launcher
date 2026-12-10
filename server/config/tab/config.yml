@@ -1,9 +1,9 @@
 # Engrasamelaland — TAB (cabecera y pie de la lista de jugadores)
-# Archivo para el SERVER (Fabric 1.21.1, Aternos, TAB 5.5.1): va en  config/tab/config.yml
+# Archivo para el SERVER (Fabric 1.21.1, Hostinger, TAB 5.5.1): va en  config/tab/config.yml
 # TAB 5.5.1 usa el formato "designs:" (verificado en su codigo): un "header:"
 # directo bajo header-footer seria ignorado. Este archivo trae solo las
 # secciones header-footer y bossbar a proposito.
-# Si en Aternos ya existe un config.yml generado por TAB, NO lo reemplaces
+# Si en Hostinger ya existe un config.yml generado por TAB, NO lo reemplaces
 # entero: copia estas dos secciones dentro del que ya tienes.
 # Guia oficial: https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Header-&-Footer
 #
@@ -27,7 +27,7 @@ header-footer:
       footer:
         - "%animation:time%"
         - "&r&7Ping: &f%ping% ms &8| &7Mundo: &f%world%"
-        - "&b&lEngrasamelaland.aternos.me"
+        - "&b&l187.4.216.112:25565"
         - "<#CE1126>&m                </#CE1126><#FFFFFF>&m                </#FFFFFF><#2F6FBE>&m                </#2F6FBE>"
 
 # Bossbar opcional: viene apagada. Para prenderla, pon enabled: true
@@ -43,4 +43,4 @@ bossbar:
       style: "PROGRESS"
       color: "BLUE"
       progress: "100"
-      text: "&fServidor: &b&lEngrasamelaland.aternos.me"
+      text: "&fServidor: &b&l187.4.216.112:25565"

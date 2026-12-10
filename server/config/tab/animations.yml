@@ -1,8 +1,8 @@
 # Engrasamelaland — animaciones de TAB
-# Archivo para el SERVER (Fabric, Aternos): va en  config/tab/animations.yml
+# Archivo para el SERVER (Fabric, Hostinger): va en  config/tab/animations.yml
 # Trae las animaciones por defecto de TAB (Welcome, time, web, barcolors...)
 # mas la animacion "saludo" que usa la cabecera de config.yml.
-# Si ya existe un animations.yml en Aternos, puedes reemplazarlo por este:
+# Si ya existe un animations.yml en Hostinger, puedes reemplazarlo por este:
 # no se pierde ninguna animacion de las que trae TAB por defecto.
 
 MyAnimation1:

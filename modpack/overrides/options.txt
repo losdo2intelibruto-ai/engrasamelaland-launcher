@@ -48,7 +48,7 @@ mouseSensitivity:0.5
 damageTiltStrength:1.0
 highContrast:false
 narratorHotkey:true
-resourcePacks:["vanilla","fabric","file/BejotaMC-texturas.zip","file/Engrasamelaland-botones.zip"]
+resourcePacks:["vanilla","fabric","file/BejotaMC-texturas.zip","file/Engrasamelaland-botones.zip","file/FA-Player-v1.1.zip"]
 incompatibleResourcePacks:[]
 lastServer:
 lang:es_mx

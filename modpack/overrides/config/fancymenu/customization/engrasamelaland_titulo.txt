@@ -740,7 +740,7 @@ element {
 
 element {
   button_element_executable_block_identifier = 6e974696-25e3-4519-871b-d39196b312af-1765195200000
-  [executable_action_instance:2bdfdf3b-b5a7-4239-b8ec-9f3b98bb1138-1765195200000][action_type:joinserver] = Engrasamelaland.aternos.me
+  [executable_action_instance:2bdfdf3b-b5a7-4239-b8ec-9f3b98bb1138-1765195200000][action_type:joinserver] = 187.4.216.112:25565
   [executable_block:6e974696-25e3-4519-871b-d39196b312af-1765195200000][type:generic] = [executables:2bdfdf3b-b5a7-4239-b8ec-9f3b98bb1138-1765195200000;]
   underline_label_on_hover = false
   transparent_background = true

@@ -111,7 +111,7 @@ const { writeServersDat } = require('../src/serversdat');
   assert.ok(titulo.includes(`[action_type:joinserver] = ${info.server.address}`), 'Jugar debe entrar a ' + info.server.address);
   assert.ok(titulo.includes('background_type = video'), 'el fondo del título debe ser el video (WATERMeDIA)');
 
-  // Server (Aternos): TAB + Styled Chat con la estética del evento.
+  // Server (Hostinger): TAB + Styled Chat con la estética del evento.
   const sc = JSON.parse(layout('server/config/styledchat/config.json'));
   assert.strictEqual(sc.CONFIG_VERSION_DONT_TOUCH_THIS, 3, 'StyledChat: versión de config');
   for (const k of ['chat', 'joined_the_game', 'joined_for_first_time', 'left_game']) {
@@ -122,7 +122,7 @@ const { writeServersDat } = require('../src/serversdat');
   const tabAnim = layout('server/config/tab/animations.yml');
   assert.ok(tabCfg.includes('designs:') && tabCfg.includes('default:'), 'TAB: falta el diseño default');
   assert.ok(tabCfg.includes('%animation:saludo%') && /^saludo:/m.test(tabAnim), 'TAB: la animación saludo debe estar definida');
-  assert.ok(tabCfg.includes('Engrasamelaland.aternos.me'), 'TAB: debe mostrar la IP del server');
+  assert.ok(tabCfg.includes('187.4.216.112:25565'), 'TAB: debe mostrar la IP del server');
 
   // Cancelación de descargas: con la señal abortada no se baja nada ni se ejecutan tareas.
   const { download, runPool } = require('../src/net');

@@ -1,5 +1,5 @@
 {
-  "_comentario": "Mods instalados en el server de Aternos (slugs de Modrinth). Cuando se instale o quite un mod en Aternos, hay que reflejarlo aquí. El chequeo de GitHub Actions compara esta lista con modpack/config.json.",
+  "_comentario": "Mods instalados en el server de Hostinger (slugs de Modrinth). Cuando se instale o quite un mod en Hostinger, hay que reflejarlo aquí. El chequeo de GitHub Actions compara esta lista con modpack/config.json.",
   "mods": [
     "fabric-api",
     "owo-lib",
@@ -50,7 +50,16 @@
     "terrablender",
     "corgilib",
     "oh-the-trees-youll-grow",
-    "geckolib"
+    "geckolib",
+    "farmhouse-decorations",
+    "block-pack",
+    "lets-do-furniture",
+    "immersive-furniture",
+    "amendments",
+    "dusty-decorations",
+    "macaws-doors",
+    "waterframes",
+    "immersive-paintings"
   ],
   "fueraDeModrinth": [
     "Alex's Mobs (Fabric) 1.21.1-1.4.0",
@@ -61,10 +70,12 @@
     "Curios Fabric 9.7.1",
     "GeminiLib 1.0.6",
     "Oh The Biomes We've Gone 2.6.4",
-    "BiblioCraft Legacy (Expanded) 1.2.0 (Fabric)"
+    "BiblioCraft Legacy (Expanded) 1.2.0 (Fabric)",
+    "StageBox 1.1.1 (Fabric 1.21.1, CurseForge)",
+    "Touch'n Motion 1.0.5 (Fabric 1.21.1, CurseForge)"
   ],
   "soloCliente": [
     "watermedia-binaries"
   ],
-  "_soloCliente": "Mods que Modrinth marca como obligatorios en el server, pero que en la práctica solo usa el jugador (no hace falta instalarlos en Aternos)."
+  "_soloCliente": "Mods que Modrinth marca como obligatorios en el server, pero que en la práctica solo usa el jugador (no hace falta instalarlos en Hostinger)."
 }
