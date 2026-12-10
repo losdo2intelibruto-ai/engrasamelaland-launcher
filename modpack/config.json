@@ -1,6 +1,6 @@
 {
   "name": "Engrasamelaland",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "summary": "Modpack ligero del evento Engrasamelaland 🇩🇴",
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
@@ -14,6 +14,7 @@
     "farmers-delight-refabricated",
     "chat-heads",
     "ambientsounds",
+    "displaycase",
     "sodium",
     "lithium",
     "ferrite-core",
@@ -69,7 +70,8 @@
     "nullscape",
     "mob-heads",
     "veinminer",
-    "camerapture"
+    "camerapture",
+    "morefoodmod"
   ],
   "modPins": {
     "simple-voice-chat": "fabric-1.21.1-2.6.27",
@@ -94,6 +96,12 @@
       "sha1": "76e9c00a50040a39c47f06b4cf5febd508b84a1d",
       "sha512": "7cbf772a867f75ce568a42b49172b8919c816437b3f5e0e1567c3fc6e20701aeec07c48c376012b958d20655f47e552226baf28b830592d72e78dff6a506088f",
       "size": 898275
+    },
+    {
+      "file": "music_disc_maker-3.1.5-fabric-1.21.1.jar",
+      "title": "Music Disc Maker",
+      "version": "3.1.5",
+      "url": "https://mediafilez.forgecdn.net/files/9886/857/music_disc_maker-3.1.5-fabric-1.21.1.jar"
     }
   ],
   "datapacks": [

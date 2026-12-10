@@ -8,6 +8,7 @@
     "handcrafted",
     "comforts",
     "farmers-delight-refabricated",
+    "displaycase",
     "travelersbackpack",
     "waystones",
     "lootr",
@@ -42,11 +43,13 @@
     "lithium",
     "ferrite-core",
     "servercore",
-    "when-dungeons-arise"
+    "when-dungeons-arise",
+    "morefoodmod"
   ],
   "fueraDeModrinth": [
     "Alex's Mobs (Fabric) 1.21.1-1.4.0",
-    "Citadel (Fabric) 1.2.0"
+    "Citadel (Fabric) 1.2.0",
+    "Music Disc Maker 3.1.5 (CurseForge)"
   ],
   "soloCliente": [
     "watermedia-binaries"

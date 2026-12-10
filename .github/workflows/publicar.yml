@@ -34,6 +34,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Completar hashes de mods de CurseForge
+        run: node scripts/hashes-locales.mjs
+
       - name: Armar modpack.zip
         run: |
           mkdir -p salida
