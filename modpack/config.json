@@ -40,7 +40,6 @@
     "fabrictailor",
     "drippy-loading-screen",
     "watermedia",
-    "watermedia-binaries",
     "waystones",
     "lootr",
     "friends-and-foes",
@@ -104,7 +103,8 @@
   "modPins": {
     "simple-voice-chat": "fabric-1.21.1-2.6.27",
     "sodium": "mc1.21.1-0.8.13-fabric",
-    "camerapture": "1.10.12+mc1.21.1-fabric"
+    "camerapture": "1.10.12+mc1.21.1-fabric",
+    "waterframes": "FABRIC-mc1.21.1-v3.0.0-alpha.2"
   },
   "localMods": [
     {
