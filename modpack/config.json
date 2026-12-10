@@ -77,7 +77,11 @@
     "online-emotes",
     "traveler-tool-belt",
     "moving-elevators",
-    "spartanshieldsunofficial"
+    "spartanshieldsunofficial",
+    "terrablender",
+    "corgilib",
+    "oh-the-trees-youll-grow",
+    "geckolib"
   ],
   "modPins": {
     "simple-voice-chat": "fabric-1.21.1-2.6.27",
@@ -120,9 +124,47 @@
       "sha1": "82cbf6c9be0cbe2eaaa9a84ddb7a89b192d4f70b",
       "sha512": "80030647746cca7d68fd20413aed7cfd3725a9048fd2b223d47f3e7a467bad7b18d4a0ccfb9511ae2912662c649d7b2b700630e64ac1b633417f8183bffbcd2d",
       "size": 2688141
+    },
+    {
+      "file": "1.21.1.SecurityCraft-fabric-V0.7.jar",
+      "title": "SecurityCraft (Fabric)",
+      "version": "0.7",
+      "url": "https://github.com/VerkoSK/SecurityCraftFabric/releases/download/v0.7/1.21.1.SecurityCraft-fabric-V0.7.jar",
+      "sha1": "dca6fcce0c7e8e03b9a1dd8e3a2eb82b4ac18136",
+      "sha512": "968d6eca0cb250a83a2c13410694449147631b60dac752b0519ee4caf22b998e596e3bfd8d0c08700e76a45ec5d2f73f24dbd14b485ec7b41c3bbd468430f711",
+      "size": 3676522
+    },
+    {
+      "file": "curiosfabric-fabric-1.21.1-9.7.1-1.21.1.jar",
+      "title": "Curios Fabric",
+      "version": "9.7.1+1.21.1",
+      "url": "https://mediafilez.forgecdn.net/files/9786/652/curiosfabric-fabric-1.21.1-9.7.1-1.21.1.jar",
+      "sha1": "d6a083c3665690918fcabb46e6a7e63793e225c8",
+      "sha512": "4bbb93e1297851c1326925e91ad426c72827554814252d64a9a7d1331fc0f46b137b614c190b3dba0c22fe811b8697159351b9b6d7f64fb4d74d7a2551fdc469",
+      "size": 798918
+    },
+    {
+      "file": "Oh-The-Biomes-Weve-Gone-Fabric-2.6.4.jar",
+      "title": "Oh The Biomes We've Gone",
+      "version": "2.6.4",
+      "url": "https://mediafilez.forgecdn.net/files/9839/877/Oh-The-Biomes-Weve-Gone-Fabric-2.6.4.jar",
+      "sha1": "ffa32e02641c944e101fbc2d8e4cad9f787abde5",
+      "sha512": "58e38b7b08c079160c1565ca1c3ba5cc04eafe3920bdfe0f46f3149c118b96f4a1b7e8550633d2c1bebdaac7570a089d1c6373b6f6202e7f67b216215b133ba0",
+      "size": 20478054
+    },
+    {
+      "file": "gemini-1.0.6.jar",
+      "title": "GeminiLib",
+      "version": "1.0.6",
+      "url": "https://mediafilez.forgecdn.net/files/9786/101/gemini-1.0.6.jar",
+      "sha1": "126fd5db436f41b68f6d742353012f7277e381f8",
+      "sha512": "e04e400b0cf69b879dcc5ae199a1a805b650102f2411983f06afb2191e594b712e76d7017ee117ab97b0eeee1302c86544ab34d8af215ce278004eea895191b7",
+      "size": 2092576
     }
   ],
-  "datapacks": [],
+  "datapacks": [
+    "sleep"
+  ],
   "resourcepacks": [
     {
       "file": "BejotaMC-texturas.zip",
