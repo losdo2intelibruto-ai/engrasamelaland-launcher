@@ -1,6 +1,6 @@
 {
   "name": "Engrasamelaland",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "summary": "Modpack ligero del evento Engrasamelaland 🇩🇴",
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
@@ -71,7 +71,8 @@
     "mob-heads",
     "veinminer",
     "camerapture",
-    "morefoodmod"
+    "morefoodmod",
+    "cubes-without-borders"
   ],
   "modPins": {
     "simple-voice-chat": "fabric-1.21.1-2.6.27",
