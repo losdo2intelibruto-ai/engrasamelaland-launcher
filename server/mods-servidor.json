@@ -2,7 +2,6 @@
   "_comentario": "Mods instalados en el server de Aternos (slugs de Modrinth). Cuando se instale o quite un mod en Aternos, hay que reflejarlo aquí. El chequeo de GitHub Actions compara esta lista con modpack/config.json.",
   "mods": [
     "fabric-api",
-    "lockandblock",
     "owo-lib",
     "lavender",
     "handcrafted",
@@ -33,7 +32,6 @@
     "mob-heads",
     "camerapture",
     "essential-commands",
-    "universal-graves",
     "veinminer",
     "tab-was-taken",
     "styled-chat",
@@ -44,12 +42,17 @@
     "ferrite-core",
     "servercore",
     "when-dungeons-arise",
-    "morefoodmod"
+    "morefoodmod",
+    "player-revive",
+    "traveler-tool-belt",
+    "moving-elevators",
+    "spartanshieldsunofficial"
   ],
   "fueraDeModrinth": [
     "Alex's Mobs (Fabric) 1.21.1-1.4.0",
     "Citadel (Fabric) 1.2.0",
-    "Music Disc Maker 3.1.5 (CurseForge)"
+    "Player Corpse Detailed (Fabric) 1.6.0",
+    "Spartan Weaponry (Unofficial Port) 3.2.1.3 (Fabric 1.21.1)"
   ],
   "soloCliente": [
     "watermedia-binaries"

@@ -1,12 +1,11 @@
 {
   "name": "Engrasamelaland",
-  "version": "2.1.3",
+  "version": "2.2.0",
   "summary": "Modpack ligero del evento Engrasamelaland 🇩🇴",
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "mods": [
     "fabric-api",
-    "lockandblock",
     "owo-lib",
     "lavender",
     "handcrafted",
@@ -72,7 +71,13 @@
     "veinminer",
     "camerapture",
     "morefoodmod",
-    "cubes-without-borders"
+    "cubes-without-borders",
+    "player-revive",
+    "inventory-display",
+    "online-emotes",
+    "traveler-tool-belt",
+    "moving-elevators",
+    "spartanshieldsunofficial"
   ],
   "modPins": {
     "simple-voice-chat": "fabric-1.21.1-2.6.27",
@@ -99,21 +104,25 @@
       "size": 898275
     },
     {
-      "file": "music_disc_maker-3.1.5-fabric-1.21.1.jar",
-      "title": "Music Disc Maker",
-      "version": "3.1.5",
-      "url": "https://mediafilez.forgecdn.net/files/9886/857/music_disc_maker-3.1.5-fabric-1.21.1.jar"
+      "file": "player-corpse-1.6.0-mc1.20.5-1.21.1-fabric.jar",
+      "title": "Player Corpse Detailed",
+      "version": "1.6.0-mc1.20.5-1.21.1",
+      "url": "https://mediafilez.forgecdn.net/files/10041/509/player-corpse-1.6.0-mc1.20.5-1.21.1-fabric.jar",
+      "sha1": "3234f83d6c9758172e55daaed71ac198d20087c7",
+      "sha512": "8c84b626dc90d0f34aa7f60c09d5e3e302993f4f57d73c42a30e935fa08f6292751afe4e5247adbd9112eec5d9db4b320028c3f2eadc8e7991c259d0a9bb1270",
+      "size": 346305
+    },
+    {
+      "file": "spartanweaponry-fabric-3.2.1.3-1.21.1.jar",
+      "title": "Spartan Weaponry (Unofficial Port)",
+      "version": "3.2.1.3+1.21.1",
+      "url": "https://mediafilez.forgecdn.net/files/9503/891/spartanweaponry-fabric-3.2.1.3-1.21.1.jar",
+      "sha1": "82cbf6c9be0cbe2eaaa9a84ddb7a89b192d4f70b",
+      "sha512": "80030647746cca7d68fd20413aed7cfd3725a9048fd2b223d47f3e7a467bad7b18d4a0ccfb9511ae2912662c649d7b2b700630e64ac1b633417f8183bffbcd2d",
+      "size": 2688141
     }
   ],
-  "datapacks": [
-    "better-end-cities-vanilla",
-    "timber-strike",
-    "sleep",
-    "more-mobs",
-    "mo-variants",
-    "hammers-by-juix",
-    "jakes-build-tools"
-  ],
+  "datapacks": [],
   "resourcepacks": [
     {
       "file": "BejotaMC-texturas.zip",

@@ -154,10 +154,14 @@ const { writeServersDat } = require('../src/serversdat');
 
   // Pantallas con personalización activada y layouts de entrada al server:
   // sin la clase en customizablemenus.txt, FancyMenu ignora el layout de esa pantalla.
+  // El editor de FancyMenu guarda las clases con nombres intermediary
+  // (net.minecraft.class_442 = TitleScreen, etc.) en vez de los nombres Mojang:
+  // el archivo del pack es el que genera el editor al guardar los layouts.
   const menus = layout('modpack/overrides/config/fancymenu/customizablemenus.txt');
-  for (const clase of ['screens.TitleScreen', 'screens.LevelLoadingScreen', 'screens.ReceivingLevelScreen', 'screens.ConnectScreen', 'screens.ProgressScreen', 'screens.PauseScreen', 'screens.options.OptionsScreen', 'screens.multiplayer.JoinMultiplayerScreen', 'worldselection.SelectWorldScreen', 'worldselection.CreateWorldScreen', 'worldselection.EditWorldScreen', 'screens.GenericMessageScreen', 'options.VideoSettingsScreen', 'sodium.client.gui.VideoSettingsScreen', 'options.SoundOptionsScreen', 'controls.ControlsScreen', 'controls.KeyBindsScreen', 'options.ChatOptionsScreen', 'options.AccessibilityOptionsScreen', 'options.MouseSettingsScreen', 'options.OnlineOptionsScreen', 'options.LanguageSelectScreen', 'options.SkinCustomizationScreen', 'packs.PackSelectionScreen']) {
-    assert.ok(menus.includes(clase), 'customizablemenus.txt debe activar ' + clase);
-  }
+  const registradas = [...menus.matchAll(/^net\.minecraft\.class_\d+ \{/gm)].length;
+  assert.ok(registradas >= 20, 'customizablemenus.txt: faltan pantallas registradas (' + registradas + ')');
+  assert.ok(menus.includes('de.keksuccino.drippyloadingscreen.customization.DrippyOverlayScreen'), 'customizablemenus.txt debe activar DrippyOverlayScreen');
+  assert.ok(menus.includes('net.caffeinemc.mods.sodium.client.gui.VideoSettingsScreen'), 'customizablemenus.txt debe activar la pantalla de Sodium');
   for (const [archivo, identificador] of [
     ['engrasamelaland_entrada.txt', 'level_loading_screen'],
     ['engrasamelaland_recibiendo.txt', 'receiving_level_screen'],
@@ -178,6 +182,7 @@ const { writeServersDat } = require('../src/serversdat');
     ['engrasamelaland_opc_idioma.txt', 'language_select_screen'],
     ['engrasamelaland_opc_skin.txt', 'skin_customization_screen'],
     ['engrasamelaland_opc_packs.txt', 'pack_selection_screen'],
+    ['engrasamelaland_desconectado.txt', 'disconnected_screen'],
     ['engrasamelaland_conectar.txt', 'connect_screen'],
     ['engrasamelaland_progreso.txt', 'progress_screen'],
     ['engrasamelaland_opciones.txt', 'options_screen'],

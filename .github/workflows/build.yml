@@ -1,0 +1,69 @@
+name: Armar pack y launcher
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Armar el modpack (.mrpack)
+        run: node scripts/build-mrpack.mjs
+
+      - name: Apuntar el launcher a este repositorio
+        run: |
+          node -e "
+            const fs = require('fs');
+            const c = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+            const repo = process.env.GITHUB_REPOSITORY;
+            c.mrpackUrl = 'https://github.com/' + repo + '/releases/download/pack/Engrasamelaland.mrpack';
+            c.infoUrl = 'https://raw.githubusercontent.com/' + repo + '/main/launcher-info.json';
+            fs.writeFileSync('config.json', JSON.stringify(c, null, 2));
+          "
+
+      - name: Compilar el instalador de Windows
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Publicar el modpack (release "pack")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete pack --yes --cleanup-tag || true
+          gh release create pack dist/Engrasamelaland.mrpack dist/CONTENIDO.md \
+            --title "Modpack Engrasamelaland (actualizado)" --notes-file dist/CONTENIDO.md --latest=false
+
+      - name: Publicar el launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" "dist/Bejota-Studios-Setup.exe" --clobber
+          else
+            gh release create "$VERSION" "dist/Bejota-Studios-Setup.exe" \
+              --title "Engrasamelaland Launcher $VERSION" \
+              --notes "Descarga **Bejota-Studios-Setup.exe**, ábrelo, escribe tu nombre y dale a JUGAR." --latest
+          fi

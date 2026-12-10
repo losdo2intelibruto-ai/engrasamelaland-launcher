@@ -1,6 +1,6 @@
 # Engrasamelaland — archivos para el server (Aternos)
 
-Estos archivos NO van en el launcher: van en el **server** (`Engrasamelaland.aternos.me`, Fabric 26.3).
+Estos archivos NO van en el launcher: van en el **server** (`Engrasamelaland.aternos.me`, Fabric 1.21.1 — ver `MODS-SERVER-1.21.1.md`).
 En Aternos: pestaña **Archivos** → sube cada archivo a la ruta que dice arriba, luego reinicia el server.
 
 ## 1. TAB — cabecera/pie al pulsar TAB
@@ -11,25 +11,9 @@ En Aternos: pestaña **Archivos** → sube cada archivo a la ruta que dice arrib
 Ojo: `config.yml` trae **solo** las secciones `header-footer` y `bossbar`.
 Si en Aternos ya existe `config/tab/config.yml` (lo genera TAB solo la primera vez que arranca),
 **no lo reemplaces entero**: abre el que ya existe y copia dentro estas dos secciones con el mismo nombre.
-Si tu versión de TAB usa el formato viejo (`header:` y `footer:` directos, sin `designs:`),
-usa las mismas líneas de la sección `default` así:
-
-```yaml
-header-footer:
-  enabled: true
-  header:
-    - "<#CE1126>&m                </#CE1126><#FFFFFF>&m                </#FFFFFF><#2F6FBE>&m                </#2F6FBE>"
-    - "<#FFFFFF>&lENGRA<#FF6B6B>&lSAMELA<#6FB1FF>&lND"
-    - "%animation:saludo% &f&l%player%"
-    - "&r&7Jugadores en linea: &f%online% &8/ &f%maxplayers%"
-    - "&r&7Cambia tu skin pulsando &fK&7 en el juego"
-    - ""
-  footer:
-    - "%animation:time%"
-    - "&r&7Ping: &f%ping% ms &8| &7Mundo: &f%world%"
-    - "&b&lEngrasamelaland.aternos.me"
-    - "<#CE1126>&m                </#CE1126><#FFFFFF>&m                </#FFFFFF><#2F6FBE>&m                </#2F6FBE>"
-```
+TAB 5.5.1 (la del server 1.21.1) usa el formato con `designs:` → `default:` → `header:`/`footer:`,
+igual que el archivo de esta carpeta. No pongas `header:`/`footer:` directos bajo `header-footer:`:
+la 5.5.1 los ignora (solo acepta `enabled` y `designs`).
 
 `animations.yml` sí se puede reemplazar entero: trae las animaciones por defecto de TAB
 más la `saludo` que usa la cabecera.
@@ -39,7 +23,7 @@ La bossbar viene apagada (`enabled: false`). Para prenderla: pon `enabled: true`
 
 ## 2. Styled Chat — formato del chat y mensajes de entrada/salida
 
-- `config/styledchat/config.json` (se puede reemplazar entero)
+- `config/styled-chat.json` (se puede reemplazar entero; ojo: en Styled Chat 2.6.1 el archivo va suelto en `config/`, no en carpeta)
 
 Qué cambia respecto al chat normal:
 
