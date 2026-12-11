@@ -48,18 +48,31 @@ async function resolveFiles(cfg, onStatus = () => {}, signal) {
     const project = await api(`/project/${id}`, signal);
     if (!project) { report.missing.push(`mod ${id} (no existe)`); continue; }
     seen.add(id); seen.add(project.id); seen.add(project.slug);
-    if (FORGE_ONLY.test(project.slug)) continue;
-    const v = pickVersion(await api(`/project/${project.id}/version${q('fabric')}`, signal), (cfg.modPins || {})[project.slug]);
+    if (cfg.loader !== 'neoforge' && FORGE_ONLY.test(project.slug) && project.slug !== 'forgified-fabric-api') continue;
+    if ((cfg.skipMods || []).includes(project.slug)) continue; // lo pone el puente (Connector/FAPI) o su equivalente NeoForge
+    const pin = (cfg.modPins || {})[project.slug];
+    let v = null;
+    let viaConnector = false;
+    if (cfg.loader === 'neoforge') {
+      const neoVs = await api(`/project/${project.id}/version${q('neoforge')}`, signal);
+      v = (pin && neoVs.find(x => x.version_number === pin)) || neoVs.find(x => x.version_type === 'release') || neoVs[0] || null;
+      if (!v) {
+        v = pickVersion(await api(`/project/${project.id}/version${q('fabric')}`, signal), pin);
+        viaConnector = !!v;
+      }
+    } else {
+      v = pickVersion(await api(`/project/${project.id}/version${q('fabric')}`, signal), pin);
+    }
     if (!v) { report.missing.push(`mod ${project.title} (sin versión ${cfg.minecraft}${(cfg.modPins || {})[project.slug] ? ', fijada ' + cfg.modPins[project.slug] : ''})`); continue; }
     const f = v.files.find(x => x.primary) || v.files[0];
     files.push({
       path: `mods/${f.filename}`,
       hashes: { sha1: f.hashes.sha1, sha512: f.hashes.sha512 },
-      env: { client: 'required', server: project.server_side === 'required' ? 'required' : 'unsupported' },
+      env: { client: 'required', server: project.server_side === 'unsupported' ? 'unsupported' : 'required' },
       downloads: [f.url],
       fileSize: f.size,
     });
-    report.mods.push(`${project.title} ${v.version_number}${cfg.mods.includes(project.slug) ? '' : ' (dependencia)'}`);
+    report.mods.push(`${project.title} ${v.version_number}${cfg.mods.includes(project.slug) ? '' : ' (dependencia)'}${viaConnector ? ' (via Connector)' : ''}`);
     for (const d of v.dependencies) {
       if (d.dependency_type === 'required' && d.project_id && !seen.has(d.project_id)) queue.push(d.project_id);
     }
@@ -131,7 +144,9 @@ async function buildMrpack({ modpackDir, info, outFile, versionSuffix = '', onSt
     name: cfg.name,
     summary: cfg.summary,
     files,
-    dependencies: { minecraft: cfg.minecraft, 'fabric-loader': cfg.fabricLoader },
+    dependencies: cfg.loader === 'neoforge'
+      ? { minecraft: cfg.minecraft, neoforge: cfg.neoforgeVersion }
+      : { minecraft: cfg.minecraft, 'fabric-loader': cfg.fabricLoader },
   };
   const zip = new AdmZip();
   zip.addFile('modrinth.index.json', Buffer.from(JSON.stringify(index, null, 2)));
@@ -145,7 +160,7 @@ async function buildMrpack({ modpackDir, info, outFile, versionSuffix = '', onSt
 
 function reportMarkdown(cfg, report) {
   return [
-    `# ${cfg.name} ${cfg.version} — Minecraft ${cfg.minecraft} (Fabric ${cfg.fabricLoader})`,
+    `# ${cfg.name} ${cfg.version} — Minecraft ${cfg.minecraft} (${cfg.loader === 'neoforge' ? 'NeoForge ' + cfg.neoforgeVersion : 'Fabric ' + cfg.fabricLoader})`,
     '', `## Mods (${report.mods.length})`, ...report.mods.map(m => `- ${m}`),
     '', `## Datapacks (${report.datapacks.length})`, ...report.datapacks.map(m => `- ${m}`),
     '', '## Texture packs', ...report.resourcepacks.map(m => `- ${m}`),

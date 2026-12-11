@@ -1,5 +1,4 @@
-Bejota Studios Launcher v1.4.2
-- El servidor se mudó a Hostinger: nueva dirección 187.4.216.112:25565 (se actualiza sola al abrir el launcher).
-- Pack actualizado: 137 mods, con muebles y decoración nuevos (Farmhouse Decorations, Let's Do Furniture, Immersive Furniture, Amendments, Macaw's Doors y más).
-- Animación de jugador nueva: Touch'n Motion — las manos y los pies sí tocan las paredes, el suelo y las puertas.
-- El botón JUGAR del menú y el TAB ya muestran la dirección nueva del servidor.
+Bejota Studios Launcher v1.4.3
+- El servidor se mudó a NeoForge 21.1.268: este launcher ahora instala NeoForge (no Fabric) y el pack es de NeoForge.
+- El pack se actualiza solo al darle a JUGAR (133 mods). Si tu launcher es de una versión anterior, actualízalo primero cuando te ofrezca la actualización.
+- Nota: WaterFrames no tiene versión para WATERMeDIA 3 en NeoForge, así que en NeoForge no viene incluido; el resto de mods se mantiene.

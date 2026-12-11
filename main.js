@@ -442,7 +442,7 @@ ipcMain.handle('play', async () => {
       server: info.server,
       packVersion: mr.index.versionId,
       minecraft: mr.minecraft,
-      loader: { type: 'fabric', version: mr.loader },
+      loader: { type: mr.loaderType || 'fabric', version: mr.loader },
     };
     const ctx = await installer.install(pack, mr);
     // Releer el store: el jugador pudo cambiar su nombre mientras descargaba

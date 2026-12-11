@@ -5,6 +5,7 @@ const fsp = fs.promises;
 const path = require('path');
 const os = require('os');
 const { fetchJson, download, runPool, fileOk, throwIfAborted, isCancelled, cancelledError } = require('./net');
+const { spawn } = require('child_process');
 
 const MOJANG_MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json';
 const JAVA_MANIFEST = 'https://launchermeta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json';
@@ -112,6 +113,36 @@ class Installer {
     return json;
   }
 
+  async neoForgeJson(mcVersion, neoVersion, signal, javaExe) {
+    const id = `neoforge-${neoVersion}`;
+    const file = path.join(this.dirs.versions, id, `${id}.json`);
+    try {
+      return JSON.parse(await fsp.readFile(file, 'utf8'));
+    } catch { /* instalar con el instalador oficial */ }
+    throwIfAborted(signal);
+    this.status('Instalando NeoForge…');
+    const prof = path.join(this.root, 'launcher_profiles.json');
+    if (!(await fileOk(prof))) await fsp.writeFile(prof, JSON.stringify({ profiles: {}, settings: {}, version: 3 }));
+    const installerJar = path.join(this.root, `.neoforge-installer-${neoVersion}.jar`);
+    await download(`https://maven.neoforged.net/releases/net/neoforged/neoforge/${neoVersion}/neoforge-${neoVersion}-installer.jar`, installerJar, { signal });
+    const logFile = path.join(this.root, `neoforge-installer-${neoVersion}.log`);
+    await new Promise((resolve, reject) => {
+      const out = fs.createWriteStream(logFile);
+      const proc = spawn(javaExe, ['-jar', installerJar, '--installClient', this.root], { windowsHide: true });
+      proc.stdout.pipe(out); proc.stderr.pipe(out);
+      const onAbort = () => { try { proc.kill(); } catch {} };
+      if (signal) signal.addEventListener('abort', onAbort, { once: true });
+      proc.on('error', reject);
+      proc.on('close', code => {
+        out.end();
+        if (signal) signal.removeEventListener('abort', onAbort);
+        if (code === 0) resolve();
+        else reject(new Error(`El instalador de NeoForge salió con código ${code} (ver ${path.basename(logFile)})`));
+      });
+    });
+    return JSON.parse(await fsp.readFile(file, 'utf8'));
+  }
+
   async installClient(vanilla, signal) {
     const jar = path.join(this.dirs.versions, vanilla.id, `${vanilla.id}.jar`);
     const d = vanilla.downloads.client;
@@ -215,8 +246,9 @@ class Installer {
     if (index.game !== 'minecraft') throw new Error('El .mrpack no es de Minecraft');
     const deps = index.dependencies || {};
     if (!deps.minecraft) throw new Error('El .mrpack no dice la versión de Minecraft');
-    if (!deps['fabric-loader']) throw new Error('Este launcher solo soporta packs de Fabric');
-    return { zip, index, minecraft: deps.minecraft, loader: deps['fabric-loader'] };
+    if (deps.neoforge) return { zip, index, minecraft: deps.minecraft, loader: deps.neoforge, loaderType: 'neoforge' };
+    if (!deps['fabric-loader']) throw new Error('El pack no dice su cargador (Fabric/NeoForge)');
+    return { zip, index, minecraft: deps.minecraft, loader: deps['fabric-loader'], loaderType: 'fabric' };
   }
 
   safeJoin(rel) {
@@ -303,8 +335,13 @@ class Installer {
     try {
       for (const d of Object.values(this.dirs)) await fsp.mkdir(d, { recursive: true });
       const vanilla = await this.vanillaJson(mr.minecraft, signal);
-      const fabric = await this.fabricJson(mr.minecraft, mr.loader, signal);
-      const clientJar = await this.installClient(vanilla, signal);
+      const java = await this.installJava((vanilla.javaVersion && vanilla.javaVersion.component) || 'java-runtime-delta', signal);
+      this.checkCancelled();
+      const isNeo = mr.loaderType === 'neoforge';
+      const fabric = isNeo
+        ? await this.neoForgeJson(mr.minecraft, mr.loader, signal, java)
+        : await this.fabricJson(mr.minecraft, mr.loader, signal);
+      const clientJar = isNeo ? null : await this.installClient(vanilla, signal);
       const libs = this.resolveLibraries(vanilla, fabric);
       this.checkCancelled();
       await this.installLibraries(libs, signal);
@@ -312,12 +349,10 @@ class Installer {
       await this.extractOldNatives(libs);
       await this.installAssets(vanilla, signal);
       this.checkCancelled();
-      const java = await this.installJava((vanilla.javaVersion && vanilla.javaVersion.component) || 'java-runtime-delta', signal);
-      this.checkCancelled();
       await this.installMrpack(mr, signal);
       this.checkCancelled();
       await this.writeDefaults(pack);
-      return { vanilla, fabric, clientJar, libs, java, versionId: `fabric-${mr.minecraft}-${mr.loader}` };
+      return { vanilla, fabric, clientJar, libs, java, versionId: isNeo ? `neoforge-${mr.loader}` : `fabric-${mr.minecraft}-${mr.loader}`, loaderType: mr.loaderType || 'fabric' };
     } catch (e) {
       if (isCancelled(e, signal)) throw cancelledError();
       throw e;
@@ -341,7 +376,7 @@ class Installer {
   buildArgs(ctx, account, settings, pack) {
     const { vanilla, fabric, clientJar, libs } = ctx;
     const sep = process.platform === 'win32' ? ';' : ':';
-    const classpath = [...libs.filter(l => !l.extract).map(l => path.join(this.dirs.libraries, l.path)), clientJar].join(sep);
+    const classpath = [...libs.filter(l => !l.extract).map(l => path.join(this.dirs.libraries, l.path)), ...(clientJar ? [clientJar] : [])].join(sep);
     const vars = {
       auth_player_name: account.name,
       version_name: ctx.versionId,

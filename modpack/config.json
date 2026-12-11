@@ -5,12 +5,11 @@
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "mods": [
-    "fabric-api",
     "owo-lib",
     "lavender",
     "handcrafted",
     "comforts",
-    "farmers-delight-refabricated",
+    "farmers-delight",
     "chat-heads",
     "ambientsounds",
     "displaycase",
@@ -32,7 +31,7 @@
     "betterf3",
     "mouse-tweaks",
     "zoomify",
-    "modmenu",
+    "mod-menu-neoforge-edition",
     "controlling",
     "globalpacks",
     "travelersbackpack",
@@ -42,7 +41,7 @@
     "watermedia",
     "waystones",
     "lootr",
-    "friends-and-foes",
+    "friends-and-foes-forge",
     "naturalist",
     "simple-voice-chat",
     "jei",
@@ -92,85 +91,29 @@
     "tiny-item-animations",
     "immersive-paintings",
     "smooth-gui",
-    "explosive-enhancement",
+    "explosive-enhancement-forge",
     "immersive-damage-indicators",
-    "waterframes",
     "sound",
     "entity-model-features",
     "entitytexturefeatures",
-    "emf-compat-core"
+    "emf-compat-core",
+    "connector",
+    "forgified-fabric-api",
+    "alexs-mobs-continued",
+    "curios",
+    "oh-the-biomes-weve-gone",
+    "spartan-weaponry-unofficial",
+    "player-corpse",
+    "fabric-language-kotlin",
+    "kotlin-for-forge"
   ],
   "modPins": {
-    "simple-voice-chat": "fabric-1.21.1-2.6.27",
-    "sodium": "mc1.21.1-0.8.13-fabric",
-    "camerapture": "1.10.12+mc1.21.1-fabric",
-    "waterframes": "FABRIC-mc1.21.1-v3.0.0-alpha.2",
+    "simple-voice-chat": "neoforge-1.21.1-2.6.22",
+    "sodium": "mc1.21.1-0.8.15-neoforge",
+    "camerapture": "1.10.12+mc1.21.1-neoforge",
     "inventoryhud": "1.0.1"
   },
   "localMods": [
-    {
-      "file": "alexsmobsfabric-1.21.1-1.4.0.jar",
-      "title": "Alex's Mobs (Fabric)",
-      "version": "1.21.1-1.4.0",
-      "url": "https://mediafilez.forgecdn.net/files/8704/287/alexsmobsfabric-1.21.1-1.4.0.jar",
-      "sha1": "8a230561b4e09b4eabb1012aff9ed653f354061d",
-      "sha512": "5e7a339efa83db5efa270353039860b2f1d37adab77c298f10f31a85009eac3f811b056cd51b2f6c14a153934e4362afcd7010ac9bf122aa1d24807d64091745",
-      "size": 26672998
-    },
-    {
-      "file": "citadelfabric-1.21.1-1.2.0.jar",
-      "title": "Citadel (Fabric)",
-      "version": "1.2.0",
-      "url": "https://mediafilez.forgecdn.net/files/8704/274/citadelfabric-1.21.1-1.2.0.jar",
-      "sha1": "76e9c00a50040a39c47f06b4cf5febd508b84a1d",
-      "sha512": "7cbf772a867f75ce568a42b49172b8919c816437b3f5e0e1567c3fc6e20701aeec07c48c376012b958d20655f47e552226baf28b830592d72e78dff6a506088f",
-      "size": 898275
-    },
-    {
-      "file": "player-corpse-1.6.0-mc1.20.5-1.21.1-fabric.jar",
-      "title": "Player Corpse Detailed",
-      "version": "1.6.0-mc1.20.5-1.21.1",
-      "url": "https://mediafilez.forgecdn.net/files/10041/509/player-corpse-1.6.0-mc1.20.5-1.21.1-fabric.jar",
-      "sha1": "3234f83d6c9758172e55daaed71ac198d20087c7",
-      "sha512": "8c84b626dc90d0f34aa7f60c09d5e3e302993f4f57d73c42a30e935fa08f6292751afe4e5247adbd9112eec5d9db4b320028c3f2eadc8e7991c259d0a9bb1270",
-      "size": 346305
-    },
-    {
-      "file": "spartanweaponry-fabric-3.2.1.3-1.21.1.jar",
-      "title": "Spartan Weaponry (Unofficial Port)",
-      "version": "3.2.1.3+1.21.1",
-      "url": "https://mediafilez.forgecdn.net/files/9503/891/spartanweaponry-fabric-3.2.1.3-1.21.1.jar",
-      "sha1": "82cbf6c9be0cbe2eaaa9a84ddb7a89b192d4f70b",
-      "sha512": "80030647746cca7d68fd20413aed7cfd3725a9048fd2b223d47f3e7a467bad7b18d4a0ccfb9511ae2912662c649d7b2b700630e64ac1b633417f8183bffbcd2d",
-      "size": 2688141
-    },
-    {
-      "file": "curiosfabric-fabric-1.21.1-9.7.1-1.21.1.jar",
-      "title": "Curios Fabric",
-      "version": "9.7.1+1.21.1",
-      "url": "https://mediafilez.forgecdn.net/files/9786/652/curiosfabric-fabric-1.21.1-9.7.1-1.21.1.jar",
-      "sha1": "d6a083c3665690918fcabb46e6a7e63793e225c8",
-      "sha512": "4bbb93e1297851c1326925e91ad426c72827554814252d64a9a7d1331fc0f46b137b614c190b3dba0c22fe811b8697159351b9b6d7f64fb4d74d7a2551fdc469",
-      "size": 798918
-    },
-    {
-      "file": "Oh-The-Biomes-Weve-Gone-Fabric-2.6.4.jar",
-      "title": "Oh The Biomes We've Gone",
-      "version": "2.6.4",
-      "url": "https://mediafilez.forgecdn.net/files/9839/877/Oh-The-Biomes-Weve-Gone-Fabric-2.6.4.jar",
-      "sha1": "ffa32e02641c944e101fbc2d8e4cad9f787abde5",
-      "sha512": "58e38b7b08c079160c1565ca1c3ba5cc04eafe3920bdfe0f46f3149c118b96f4a1b7e8550633d2c1bebdaac7570a089d1c6373b6f6202e7f67b216215b133ba0",
-      "size": 20478054
-    },
-    {
-      "file": "gemini-1.0.6.jar",
-      "title": "GeminiLib",
-      "version": "1.0.6",
-      "url": "https://mediafilez.forgecdn.net/files/9786/101/gemini-1.0.6.jar",
-      "sha1": "126fd5db436f41b68f6d742353012f7277e381f8",
-      "sha512": "e04e400b0cf69b879dcc5ae199a1a805b650102f2411983f06afb2191e594b712e76d7017ee117ab97b0eeee1302c86544ab34d8af215ce278004eea895191b7",
-      "size": 2092576
-    },
     {
       "file": "StageBox-Mod-1.1.1-Fabric-1.21.1.jar",
       "title": "StageBox",
@@ -204,5 +147,10 @@
       "url": "https://cdn.modrinth.com/data/TAIMVZCL/versions/Wj7NeGjP/FA%2BPlayer-v1.1.zip",
       "sha1": "122e397af111e3dc5fb6b60004aad9464980f13a"
     }
+  ],
+  "loader": "neoforge",
+  "neoforgeVersion": "21.1.268",
+  "skipMods": [
+    "fabric-api"
   ]
 }
