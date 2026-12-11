@@ -72,7 +72,7 @@
     "morefoodmod",
     "cubes-without-borders",
     "player-revive",
-    "inventory-display",
+    "inventoryhud",
     "online-emotes",
     "traveler-tool-belt",
     "moving-elevators",
@@ -104,7 +104,8 @@
     "simple-voice-chat": "fabric-1.21.1-2.6.27",
     "sodium": "mc1.21.1-0.8.13-fabric",
     "camerapture": "1.10.12+mc1.21.1-fabric",
-    "waterframes": "FABRIC-mc1.21.1-v3.0.0-alpha.2"
+    "waterframes": "FABRIC-mc1.21.1-v3.0.0-alpha.2",
+    "inventoryhud": "1.0.1"
   },
   "localMods": [
     {
@@ -142,15 +143,6 @@
       "sha1": "82cbf6c9be0cbe2eaaa9a84ddb7a89b192d4f70b",
       "sha512": "80030647746cca7d68fd20413aed7cfd3725a9048fd2b223d47f3e7a467bad7b18d4a0ccfb9511ae2912662c649d7b2b700630e64ac1b633417f8183bffbcd2d",
       "size": 2688141
-    },
-    {
-      "file": "1.21.1.SecurityCraft-fabric-V0.7.jar",
-      "title": "SecurityCraft (Fabric)",
-      "version": "0.7",
-      "url": "https://github.com/VerkoSK/SecurityCraftFabric/releases/download/v0.7/1.21.1.SecurityCraft-fabric-V0.7.jar",
-      "sha1": "dca6fcce0c7e8e03b9a1dd8e3a2eb82b4ac18136",
-      "sha512": "968d6eca0cb250a83a2c13410694449147631b60dac752b0519ee4caf22b998e596e3bfd8d0c08700e76a45ec5d2f73f24dbd14b485ec7b41c3bbd468430f711",
-      "size": 3676522
     },
     {
       "file": "curiosfabric-fabric-1.21.1-9.7.1-1.21.1.jar",

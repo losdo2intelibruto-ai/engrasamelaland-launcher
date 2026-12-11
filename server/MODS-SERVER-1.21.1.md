@@ -72,7 +72,6 @@ Lista oficial en formato maquina: `server/mods-servidor.json` (el chequeo `scrip
 - Citadel (Fabric) 1.2.0
 - Player Corpse Detailed (Fabric) 1.6.0
 - Spartan Weaponry (Unofficial Port) 3.2.1.3 (Fabric 1.21.1)
-- SecurityCraft (Fabric) 0.7
 - Curios Fabric 9.7.1
 - GeminiLib 1.0.6
 - Oh The Biomes We've Gone 2.6.4
