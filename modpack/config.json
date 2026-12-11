@@ -1,13 +1,12 @@
 {
   "name": "Engrasamelaland",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "summary": "Modpack ligero del evento Engrasamelaland 🇩🇴",
   "minecraft": "1.21.1",
   "fabricLoader": "0.20.1",
   "mods": [
     "owo-lib",
     "lavender",
-    "handcrafted",
     "comforts",
     "farmers-delight",
     "chat-heads",
@@ -23,7 +22,6 @@
     "iris",
     "continuity",
     "3dskinlayers",
-    "not-enough-animations",
     "xaeros-minimap",
     "xaeros-world-map",
     "jade",
@@ -43,7 +41,6 @@
     "lootr",
     "friends-and-foes-forge",
     "naturalist",
-    "simple-voice-chat",
     "jei",
     "carry-on",
     "variants-and-ventures",
@@ -80,13 +77,6 @@
     "corgilib",
     "oh-the-trees-youll-grow",
     "geckolib",
-    "farmhouse-decorations",
-    "block-pack",
-    "lets-do-furniture",
-    "immersive-furniture",
-    "amendments",
-    "dusty-decorations",
-    "macaws-doors",
     "item-borders",
     "tiny-item-animations",
     "immersive-paintings",
@@ -105,10 +95,24 @@
     "spartan-weaponry-unofficial",
     "player-corpse",
     "fabric-language-kotlin",
-    "kotlin-for-forge"
+    "kotlin-for-forge",
+    "security-craft",
+    "weaponmaster",
+    "immersive-hotbar",
+    "immersive-ui",
+    "alexs-caves-unofficial-port",
+    "creeper-overhaul",
+    "pickup-notifications",
+    "dramatic-doors",
+    "plasmo-voice",
+    "pehkui",
+    "loot-beams-refork",
+    "citadel",
+    "resourceful-config",
+    "shatterbyte-lib",
+    "morpher"
   ],
   "modPins": {
-    "simple-voice-chat": "neoforge-1.21.1-2.6.22",
     "sodium": "mc1.21.1-0.8.15-neoforge",
     "camerapture": "1.10.12+mc1.21.1-neoforge",
     "inventoryhud": "1.0.1"
@@ -124,13 +128,31 @@
       "size": 1111421
     },
     {
-      "file": "touch_n_motion_fabric_1.21.1_1.0.5.jar",
-      "title": "Touch'n Motion",
-      "version": "1.0.5",
-      "url": "https://mediafilez.forgecdn.net/files/9524/861/touch_n_motion_fabric_1.21.1_1.0.5.jar",
-      "sha1": "0eaa39af56b7a21cd27f78f736abd97b4be6dac4",
-      "sha512": "59514928443e2d92af881547387ae1ab7a742b633ae4eab0e3fe7bea303c740bbf1cd53bcfdad706c1c33ee4eb1e9993f45fe37613a6b130f3bed045f0266285",
-      "size": 1121989
+      "file": "waterframes-FABRIC-mc1.21.1-v3.0.0-alpha.2.jar",
+      "title": "WATERFrAMES: Multimedia Displays",
+      "version": "v3.0.0-alpha.2",
+      "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/6bQRPda5/waterframes-FABRIC-mc1.21.1-v3.0.0-alpha.2.jar",
+      "sha1": "96679f570f4be71f17eb6ab0a259e94082999548",
+      "sha512": "ecb629e3485c14b65a13cecf09b8fae2c67d4d05a18e67f8bd2048863d2258ef3496f448592f59ccf0be52520a5480a3a10270c58879ae7e3b1eccfd39e38616",
+      "size": 575179
+    },
+    {
+      "file": "refurbished_furniture-neoforge-1.21.1-1.0.16.jar",
+      "title": "MrCrayfish's Furniture Mod: Refurbished",
+      "version": "1.0.16",
+      "url": "https://mediafilez.forgecdn.net/files/6623/948/refurbished_furniture-neoforge-1.21.1-1.0.16.jar",
+      "sha1": "63cc46607e89deff01da6ee8b25f2dbb0582b9f9",
+      "sha512": "4537c89a1dbb3ef241db2e8909f511ddcf8d96d1808b646f724a8851eaaa23629e5c8e2432d49b64e800506f21b0b8bd0ea9c0cd1f62739ae3f5df5f79fbd79b",
+      "size": 7124347
+    },
+    {
+      "file": "framework-neoforge-1.21.1-0.13.11.jar",
+      "title": "Framework (MrCrayfish)",
+      "version": "0.13.11",
+      "url": "https://mediafilez.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar",
+      "sha1": "e46eb138fbb13a12f37154fb4ec407d64b326475",
+      "sha512": "bcc662c5588d0bd898f0878913b6d94d13e8fe7d58b54ae4fa15cf584a6ed5a4d202533f71f7ca40affcbd221da3d29d8b3af06329ae84faf75c68da99f27551",
+      "size": 387334
     }
   ],
   "datapacks": [
